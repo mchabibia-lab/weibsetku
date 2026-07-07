@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suhu, Kalor & Pemuaian — Bahan Ajar Interaktif</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-wrap">
+    <a href="#top" class="brand"><i class="fa-solid fa-temperature-three-quarters"></i> Suhu · Kalor · Pemuaian</a>
+    <nav class="links">
+      <a href="#materi">Materi</a>
+      <a href="#rumus">Rumus</a>
+      <a href="#contoh-soal">Contoh Soal</a>
+      <a href="virtual-lab.html">Virtual Lab</a>
+      <a href="#asesmen">Asesmen</a>
+      <a href="LKPD_Suhu_Kalor_Pemuaian.docx">LKPD</a>
+    </nav>
+  </div>
+  <div class="thermal-rule"></div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" style="border-top:none;">
+    <div class="container">
+      <div>
+        <p class="eyebrow"><i class="fa-solid fa-flask"></i> Bahan Ajar Fisika · Termodinamika Dasar</p>
+        <h1>Memahami <span class="accent-hot">panas</span> dan <span class="accent-cold">dingin</span> lewat satu skala yang sama.</h1>
+        <p class="lede">Jelajahi konsep suhu, kalor, dan pemuaian secara runtut: mulai dari definisi, rumus inti, contoh soal terselesaikan, hingga asesmen mandiri untuk menguji pemahamanmu.</p>
+        <div class="hero-actions">
+          <a href="#materi" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Mulai Belajar</a>
+          <a href="virtual-lab.html" class="btn btn-ghost"><i class="fa-solid fa-flask-vial"></i> Buka Virtual Lab</a>
+          <a href="LKPD_Suhu_Kalor_Pemuaian.docx" class="btn btn-ghost"><i class="fa-solid fa-file-lines"></i> Unduh LKPD</a>
+        </div>
+      </div>
+
+      <div class="gauge-card">
+        <div class="gauge-label"><span>Konverter Skala Suhu</span><span><i class="fa-solid fa-sliders"></i></span></div>
+        <div class="gauge-row">
+          <div class="thermo"><div class="thermo-fill" id="thermoFill"></div><div class="thermo-bulb"></div></div>
+          <div class="gauge-readouts">
+            <div class="readout"><span>Celsius</span><span id="rC">25.0 °C</span></div>
+            <div class="readout"><span>Fahrenheit</span><span id="rF">77.0 °F</span></div>
+            <div class="readout"><span>Reamur</span><span id="rR">20.0 °R</span></div>
+            <div class="readout"><span>Kelvin</span><span id="rK">298.2 K</span></div>
+          </div>
+        </div>
+        <input type="range" id="tempSlider" min="-20" max="120" value="25" step="1">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MATERI ============ -->
+  <section id="materi">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><i class="fa-solid fa-book"></i> Bagian 1</p>
+        <h2>Materi</h2>
+        <p>Lima konsep inti yang saling berkaitan: suhu sebagai ukuran derajat panas, kalor sebagai energi yang berpindah, mekanisme perpindahan kalor, Asas Black sebagai prinsip kesetimbangan kalor, dan pemuaian sebagai akibat perubahan suhu pada suatu benda — ditutup dengan bagaimana kelimanya berpadu dalam teknologi modern.</p>
+      </div>
+
+      <div class="materi-block" data-topic="suhu">
+        <h3><i class="fa-solid fa-thermometer-half"></i> A. Suhu</h3>
+        <p>Suhu adalah besaran yang menyatakan derajat panas atau dingin suatu benda. Dalam kehidupan sehari-hari kita sering menilai panas-dingin hanya dengan indra peraba, misalnya menyentuh air dan mengatakan "airnya panas". Namun perasaan manusia sangat tidak akurat dan mudah tertipu — tangan yang baru saja memegang es akan merasakan air suhu ruang sebagai "hangat", sementara tangan yang baru terkena air panas akan merasakan air yang sama sebagai "dingin". Karena itu, suhu harus dinyatakan secara kuantitatif dan objektif menggunakan alat ukur, yaitu termometer.</p>
+        <p>Secara mikroskopis, suhu berkaitan erat dengan energi kinetik rata-rata partikel (atom atau molekul) penyusun suatu zat. Setiap partikel dalam zat — padat, cair, maupun gas — senantiasa bergerak atau bergetar. Semakin cepat gerakan partikel-partikel ini, semakin besar energi kinetik rata-ratanya, dan semakin tinggi pula suhu yang terukur. Sebaliknya, ketika partikel bergerak lebih lambat, suhu zat tersebut menjadi lebih rendah. Pada suhu nol mutlak (0 Kelvin atau −273,15°C), secara teori partikel-partikel berhenti bergerak sama sekali — inilah batas suhu terendah yang mungkin dicapai alam semesta, dan tidak ada yang bisa lebih dingin dari itu.</p>
+        <p>Termometer bekerja dengan memanfaatkan sifat-sifat fisis zat yang berubah secara teratur terhadap suhu — paling umum adalah pemuaian zat cair (raksa atau alkohol) di dalam pipa kapiler kaca. Ketika suhu naik, zat cair di dalam termometer memuai dan naik sepanjang pipa yang sempit; ketika suhu turun, zat cair menyusut dan turun kembali. Karena pipa kapiler ini sangat sempit, perubahan volume yang kecil sekalipun akan tampak jelas sebagai perubahan ketinggian permukaan zat cair, sehingga skala suhu dapat dibaca dengan presisi.</p>
+        <figure class="illust">
+          <img src="assets/gambar_termometer.jpg" alt="Ilustrasi termometer dan skala suhu">
+          <figcaption>Gambar 1. Termometer dengan empat skala suhu yang umum digunakan.</figcaption>
+        </figure>
+        <figure class="illust illust-real">
+          <span class="real-badge"><i class="fa-solid fa-camera"></i> Foto Nyata</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mercury_Thermometer_%28PSF%29.png?width=700" alt="Foto termometer raksa sungguhan" loading="lazy">
+          <figcaption>Gambar 1b. Termometer raksa sungguhan — foto: Wikimedia Commons (domain publik).</figcaption>
+        </figure>
+
+        <h4 style="margin:18px 0 6px;">Empat Skala Suhu</h4>
+        <p>Sepanjang sejarah, beberapa ilmuwan mengusulkan skala suhu yang berbeda-beda, masing-masing dengan titik acuan sendiri. Keempat skala ini tetap digunakan hingga sekarang, tergantung wilayah dan keperluannya:</p>
+        <ul>
+          <li><strong>Celsius (°C)</strong> — diperkenalkan oleh Anders Celsius (1701–1744), dengan titik beku air ditetapkan pada 0° dan titik didih air pada 100° (pada tekanan 1 atm). Skala ini paling umum dipakai di dunia, termasuk Indonesia, terutama dalam pendidikan dan kesehatan sehari-hari.</li>
+          <li><strong>Fahrenheit (°F)</strong> — diciptakan oleh Daniel Gabriel Fahrenheit (1686–1736), masih digunakan secara resmi di Amerika Serikat. Titik beku air berada pada 32°F dan titik didih air pada 212°F, sehingga rentang antara beku dan didih air mencapai 180 derajat — jauh lebih lebar dibanding Celsius, membuat perubahan suhu kecil tampak lebih rinci dalam angka bulat.</li>
+          <li><strong>Reamur (°R)</strong> — diciptakan oleh René Réaumur, dahulu populer di Eropa daratan. Titik beku air 0°R dan titik didih air 80°R. Meski sudah jarang dipakai, skala ini penting dipelajari sebagai bagian dari sejarah perkembangan termometri.</li>
+          <li><strong>Kelvin (K)</strong> — skala suhu mutlak yang menjadi satuan baku Sistem Internasional (SI), diusulkan oleh Lord Kelvin. Nol mutlak (0 K) menandai kondisi ketika partikel kehilangan seluruh energi kinetiknya. Titik beku air berada pada 273,15 K dan titik didih air pada 373,15 K. Karena berbasis energi partikel, bukan sekadar titik beku/didih air, skala Kelvin dipakai secara luas dalam penelitian ilmiah dan rumus-rumus fisika (termasuk rumus radiasi Stefan–Boltzmann pada bagian C). Perhatikan penulisannya tidak memakai simbol derajat (°) — cukup ditulis K, bukan °K.</li>
+        </ul>
+        <p>Karena keempat skala ini punya titik acuan berbeda, nilai suhu yang sama akan terbaca berbeda tergantung skalanya. Misalnya suhu tubuh manusia normal (37°C) setara dengan 98,6°F, 29,6°R, dan 310,15 K — semuanya menyatakan derajat panas yang persis sama, hanya "penggarisannya" saja yang berbeda.</p>
+        <div class="callout"><i class="fa-solid fa-circle-info"></i> Gunakan konverter suhu di bagian atas halaman untuk melihat bagaimana keempat skala ini saling berhubungan secara langsung.</div>
+        <div class="fun-fact"><span class="ff-label"><i class="fa-solid fa-star"></i> Tahukah Kamu?</span>Skala Fahrenheit konon ditetapkan Daniel Fahrenheit menggunakan 0°F sebagai suhu campuran es, air, dan garam amonium klorida (titik beku terdingin yang bisa ia buat di laboratoriumnya), sementara 96°F awalnya ia patok sebagai suhu tubuh manusia — jauh sebelum skala ini disempurnakan menjadi 32°F dan 212°F seperti yang kita kenal sekarang.</div>
+        <div class="materi-video">
+          <div class="materi-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+          <div class="video-grid">
+            <div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=IVNnnHOI97w" target="_blank" rel="noopener noreferrer" aria-label="Tonton Cara Kerja Termometer di YouTube">
+              <img src="https://img.youtube.com/vi/IVNnnHOI97w/hqdefault.jpg" alt="Cara Kerja Termometer" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Cara Kerja Termometer.</strong> Penjelasan dan percobaan sederhana bagaimana pemuaian zat cair membuat termometer bekerja.</p>
+          </div><div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=4oT-ZCVzbyY" target="_blank" rel="noopener noreferrer" aria-label="Tonton Suhu & Termometer — Animasi Fisika di YouTube">
+              <img src="https://img.youtube.com/vi/4oT-ZCVzbyY/hqdefault.jpg" alt="Suhu & Termometer — Animasi Fisika" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Suhu & Termometer — Animasi Fisika.</strong> Animasi penjelasan hubungan suhu dengan energi kinetik partikel.</p>
+          </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="materi-block" data-topic="suhu">
+        <h3><i class="fa-solid fa-magnifying-glass"></i> Jenis-Jenis Termometer</h3>
+        <p>Selain berbeda skala, termometer juga hadir dalam berbagai jenis sesuai prinsip kerja dan kegunaannya masing-masing:</p>
+        <ul>
+          <li><strong>Termometer raksa</strong> — menggunakan cairan raksa (merkuri) di dalam pipa kaca. Raksa memuai secara teratur saat dipanaskan, mudah dilihat karena mengilap, dan tidak membasahi dinding kaca. Cocok untuk suhu sedang seperti suhu tubuh, namun berbahaya jika pecah karena raksa bersifat racun — inilah sebabnya termometer raksa kini banyak digantikan jenis lain.</li>
+          <li><strong>Termometer alkohol</strong> — menggunakan cairan alkohol yang diberi pewarna agar mudah terlihat. Alkohol memuai lebih besar dibanding raksa untuk perubahan suhu yang sama, sehingga lebih sensitif dan cocok dipakai di daerah bersuhu sangat rendah (raksa membeku sekitar −39°C, sedangkan alkohol baru membeku sekitar −114°C). Kekurangannya, alkohol mendidih pada suhu relatif rendah (sekitar 78°C) sehingga tidak cocok untuk mengukur suhu tinggi.</li>
+          <li><strong>Termometer digital</strong> — menggunakan sensor elektronik (termistor) yang hambatan listriknya berubah terhadap suhu; hasil pengukuran langsung ditampilkan sebagai angka pada layar. Praktis, cepat, aman, dan banyak dipakai di rumah tangga maupun fasilitas kesehatan.</li>
+          <li><strong>Termokopel</strong> — terbuat dari sambungan dua jenis logam berbeda. Ketika sambungan ini dipanaskan, timbul beda potensial listrik (efek Seebeck) yang besarnya sebanding dengan suhu. Termokopel mampu mengukur suhu sangat tinggi (hingga ribuan derajat Celsius) dan banyak digunakan dalam industri serta tungku pembakaran.</li>
+          <li><strong>Termometer inframerah</strong> — mengukur suhu tanpa kontak langsung, berdasarkan radiasi inframerah yang dipancarkan permukaan benda (lihat pembahasan radiasi pada bagian C). Cepat dan higienis, sering dipakai untuk mengukur suhu tubuh atau permukaan benda dari jarak tertentu.</li>
+        </ul>
+      </div>
+
+      <div class="materi-block" data-topic="kalor">
+        <h3><i class="fa-solid fa-fire"></i> B. Kalor</h3>
+        <p>Kalor adalah energi yang berpindah dari benda bersuhu lebih tinggi ke benda bersuhu lebih rendah akibat adanya perbedaan suhu, hingga tercapai kesetimbangan termal (suhu keduanya sama). Kalor bukanlah suhu — suhu adalah derajat panas suatu benda, sedangkan kalor adalah energi itu sendiri, diukur dalam satuan Joule (J) atau kalori (kal), dengan 1 kalori = 4,18 Joule. Perbedaan ini sering membingungkan: benda bersuhu tinggi belum tentu menyimpan kalor yang besar, dan sebaliknya. Contohnya, sebuah jarum yang dipanaskan hingga 500°C hanya menyimpan kalor yang sedikit (karena massanya sangat kecil), sementara air sebak mandi bersuhu 40°C bisa menyimpan kalor jauh lebih besar karena massanya jauh lebih banyak.</p>
+        <p>Secara mikroskopis, ketika suatu benda menerima kalor, energi partikel-partikel penyusunnya bertambah sehingga bergerak atau bergetar lebih cepat — inilah yang membuat suhunya naik. Sebaliknya, saat benda melepaskan kalor ke lingkungan yang lebih dingin, partikel-partikelnya melambat dan suhunya turun. Proses ini terus berlangsung secara alami sampai kedua benda mencapai suhu yang sama, yaitu keadaan yang disebut kesetimbangan termal — inilah dasar dari Asas Black yang akan dibahas pada bagian D.</p>
+        <p>Dalam kehidupan sehari-hari, kata "kalor" sering disamakan dengan "panas". Ambil contoh memasak air di atas kompor: nyala api melepaskan kalor yang berpindah ke panci, lalu dari panci berpindah ke air di dalamnya. Selama proses ini, suhu air terus naik hingga mencapai titik didihnya. Semakin lama air dipanaskan (semakin banyak kalor yang diserap), semakin tinggi pula suhunya — inilah hubungan langsung antara kalor dan suhu yang akan kita hitung menggunakan rumus Q = m·c·ΔT.</p>
+        <figure class="illust">
+          <img src="assets/gambar_kalor.jpg" alt="Ilustrasi perpindahan kalor pada zat">
+          <figcaption>Gambar 2. Perpindahan kalor menyebabkan perubahan suhu atau perubahan wujud zat.</figcaption>
+        </figure>
+
+        <h4 style="margin:18px 0 6px;">Kalor Jenis dan Kapasitas Kalor</h4>
+        <ul>
+          <li><strong>Kalor jenis (c)</strong> — banyaknya kalor yang dibutuhkan untuk menaikkan suhu 1 kg zat sebesar 1°C. Nilainya berbeda untuk setiap zat; air memiliki kalor jenis besar (4.200 J/kg°C) sehingga butuh energi lebih banyak untuk berubah suhunya dibanding logam seperti besi (450 J/kg°C) atau tembaga (390 J/kg°C). Inilah sebabnya air digunakan sebagai pendingin mesin kendaraan dan menjaga suhu bumi relatif stabil — lautan yang luas menyerap dan melepaskan kalor secara perlahan, sehingga daerah pesisir cenderung tidak sepanas atau sedingin daerah pedalaman yang jauh dari laut.</li>
+          <li><strong>Kapasitas kalor (C)</strong> — banyaknya kalor yang dibutuhkan untuk menaikkan suhu suatu benda (bukan per satuan massa) sebesar 1°C, atau secara matematis C = m·c. Kapasitas kalor bergantung pada massa dan jenis zat, sedangkan kalor jenis hanya bergantung pada jenis zat itu sendiri. Dua panci berbahan sama tapi berbeda ukuran akan memiliki kalor jenis yang sama persis, namun kapasitas kalor yang berbeda karena massanya berbeda.</li>
+        </ul>
+        <div class="callout"><i class="fa-solid fa-triangle-exclamation"></i> Kesalahan umum siswa: menganggap suhu dan kalor adalah hal yang sama, atau menyamakan kalor jenis dengan kapasitas kalor. Ingat — suhu itu <em>derajat panas</em>, kalor itu <em>energi yang berpindah</em>; kalor jenis adalah sifat per-kg zat, kapasitas kalor adalah sifat benda secara keseluruhan.</div>
+
+        <h4 style="margin:18px 0 6px;">Kalor Laten dan Perubahan Wujud</h4>
+        <p><strong>Kalor laten (L)</strong> adalah kalor yang diperlukan untuk mengubah wujud suatu zat tanpa mengubah suhunya. Fenomena ini sekilas terdengar aneh — bukankah kalor seharusnya menaikkan suhu? Jawabannya terletak pada ikatan antarpartikel. Ketika es pada 0°C menerima kalor, energi tersebut tidak digunakan untuk mempercepat gerak partikel (yang akan menaikkan suhu), melainkan untuk memutus ikatan antarpartikel yang menahan air dalam bentuk kisi kristal padat. Selama proses peleburan berlangsung, seluruh kalor yang masuk "terpakai habis" untuk memutus ikatan tersebut, sehingga suhu tetap konstan di 0°C sampai seluruh es berubah menjadi air. Barulah setelah seluruhnya melebur, kalor tambahan akan kembali menaikkan suhu air tersebut. Fenomena serupa terjadi saat air mendidih menjadi uap pada 100°C — suhunya tidak akan melebihi 100°C sampai seluruh air berubah wujud menjadi gas, betapapun besar api yang digunakan.</p>
+        <figure class="illust">
+          <img src="assets/ilustrasi_kalor_laten.svg" alt="Grafik suhu terhadap kalor saat perubahan wujud, menunjukkan plateau saat melebur">
+          <figcaption>Gambar 3. Selama perubahan wujud, suhu zat tetap konstan (plateau) walau terus menerima kalor.</figcaption>
+        </figure>
+        <figure class="illust illust-real">
+          <span class="real-badge"><i class="fa-solid fa-camera"></i> Foto Nyata</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ice_cubes_openphoto.jpg?width=700" alt="Foto es batu yang mulai mencair" loading="lazy">
+          <figcaption>Gambar 3b. Es batu yang mulai melebur pada 0°C — foto: Wikimedia Commons.</figcaption>
+        </figure>
+        <div class="materi-video">
+          <div class="materi-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+          <div class="video-grid">
+            <div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=ia0QATYc5jk" target="_blank" rel="noopener noreferrer" aria-label="Tonton Eksperimen Kalor Jenis Air di YouTube">
+              <img src="https://img.youtube.com/vi/ia0QATYc5jk/hqdefault.jpg" alt="Eksperimen Kalor Jenis Air" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Eksperimen Kalor Jenis Air.</strong> Mengukur kalor jenis air menggunakan pemanas celup dan termometer.</p>
+          </div><div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=oT-mXy0Hc08" target="_blank" rel="noopener noreferrer" aria-label="Tonton Kurva Pemanasan Es hingga Uap di YouTube">
+              <img src="https://img.youtube.com/vi/oT-mXy0Hc08/hqdefault.jpg" alt="Kurva Pemanasan Es hingga Uap" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Kurva Pemanasan Es hingga Uap.</strong> Suhu tetap datar saat es meleleh — pembuktian langsung konsep kalor laten.</p>
+          </div>
+          </div>
+        </div>
+        <ul>
+          <li><strong>Kalor laten lebur</strong> — energi untuk mencairkan zat padat menjadi cair (misalnya es menjadi air, L lebur air = 334.000 J/kg).</li>
+          <li><strong>Kalor laten beku</strong> — energi yang dilepaskan saat zat cair membeku menjadi padat; besarnya sama dengan kalor laten lebur zat yang sama, hanya arah perpindahannya berlawanan.</li>
+          <li><strong>Kalor laten uap</strong> — energi untuk menguapkan zat cair menjadi gas (misalnya air menjadi uap, L uap air = 2.260.000 J/kg — jauh lebih besar dari kalor laten lebur, inilah mengapa uap panas terasa jauh lebih "menyengat" daripada air mendidih dengan suhu yang sama).</li>
+          <li><strong>Kalor laten kondensasi</strong> — energi yang dilepaskan saat gas mengembun menjadi cair, misalnya uap air yang menyentuh permukaan dingin dan berubah menjadi titik-titik embun.</li>
+        </ul>
+        <p>Prinsip kesetimbangan kalor ini — kalor yang dilepas satu zat sama dengan kalor yang diterima zat lain — dikenal sebagai <strong>Asas Black</strong>, yang akan dibahas lebih lanjut di bagian D.</p>
+        <div class="fun-fact"><span class="ff-label"><i class="fa-solid fa-star"></i> Tahukah Kamu?</span>Kalor laten uap air (2.260.000 J/kg) jauh lebih besar daripada kalor laten leburnya (334.000 J/kg) — inilah sebabnya luka bakar akibat uap panas jauh lebih parah dibanding luka akibat air mendidih bersuhu sama, karena uap melepaskan energi ekstra yang sangat besar saat mengembun di kulit.</div>
+      </div>
+
+      <div class="materi-block" data-topic="perpindahan">
+        <h3><i class="fa-solid fa-wave-square"></i> C. Perpindahan Kalor</h3>
+        <p>Kalor yang diberikan pada suatu benda tidak hanya menaikkan suhunya, tetapi juga dapat berpindah dari satu tempat ke tempat lain — inilah yang membuat sebuah ruangan terasa hangat saat pemanas dinyalakan, atau membuat gagang panci terasa panas walau apinya tidak menyentuhnya langsung. Ada tiga cara utama perpindahan kalor: konduksi, konveksi, dan radiasi. Ketiganya sering terjadi bersamaan dalam satu peristiwa — misalnya saat memasak air: api memanaskan dasar panci lewat radiasi dan konveksi udara panas, panas merambat melalui logam panci lewat konduksi, lalu air di dalamnya bersirkulasi lewat konveksi.</p>
+        <div class="materi-video">
+          <div class="materi-video-label"><i class="fa-solid fa-video"></i> Video Pengantar</div>
+          <div class="video-grid">
+            <div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=N7k1D9E-5BU" target="_blank" rel="noopener noreferrer" aria-label="Tonton Konduksi, Konveksi, Radiasi — Animasi Perbandingan di YouTube">
+              <img src="https://img.youtube.com/vi/N7k1D9E-5BU/hqdefault.jpg" alt="Konduksi, Konveksi, Radiasi — Animasi Perbandingan" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Konduksi, Konveksi, Radiasi — Animasi Perbandingan.</strong> Ringkasan animasi ketiga mekanisme perpindahan kalor sebelum masuk ke pembahasan masing-masing.</p>
+          </div>
+          </div>
+        </div>
+
+        <h4 style="margin:18px 0 6px;">1. Konduksi</h4>
+        <p>Konduksi adalah perpindahan kalor melalui zat padat tanpa disertai perpindahan partikel — energi merambat lewat getaran antarpartikel dari bagian bersuhu tinggi ke bagian bersuhu rendah. Bayangkan sederet orang berdiri berdempetan lalu orang pertama didorong pelan: dorongan itu akan diteruskan ke orang berikutnya, dan seterusnya, tanpa ada satu orang pun yang berpindah posisi jauh — begitu pula partikel logam yang hanya bergetar di tempatnya namun meneruskan energi ke partikel tetangganya. Contoh konduksi antara lain gagang sendok logam yang terasa panas ketika ujungnya dicelupkan ke air mendidih, aspal jalan yang terasa panas di siang hari, atau setrika yang menghantarkan panas ke pakaian yang disetrika.</p>
+        <p>Tidak semua zat menghantarkan kalor dengan kecepatan yang sama. Logam seperti tembaga, aluminium, dan besi tergolong konduktor yang baik karena elektron-elektron bebasnya mudah bergerak membawa energi. Sebaliknya, kayu, kain, udara, dan busa tergolong isolator karena partikelnya lebih sulit meneruskan getaran. Inilah sebabnya gagang panci dibuat dari kayu atau plastik agar tidak ikut menghantarkan panas ke tangan, sedangkan pakaian berlapis-lapis terasa hangat karena udara yang terperangkap di antara lapisan kain berfungsi sebagai isolator.</p>
+        <figure class="illust">
+          <img src="assets/ilustrasi_konduksi.svg" alt="Ilustrasi konduksi kalor pada batang logam yang dipanaskan salah satu ujungnya">
+          <figcaption>Gambar 4. Konduksi — kalor merambat lewat getaran partikel tanpa partikel itu sendiri berpindah tempat.</figcaption>
+        </figure>
+        <figure class="illust illust-real">
+          <span class="real-badge"><i class="fa-solid fa-camera"></i> Foto Nyata</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Frying_pan.jpeg?width=700" alt="Foto wajan logam di atas kompor, contoh konduksi" loading="lazy">
+          <figcaption>Gambar 4b. Wajan logam menghantarkan panas dari kompor ke seluruh permukaannya secara konduksi — foto: Wikimedia Commons.</figcaption>
+        </figure>
+        <div class="materi-video">
+          <div class="materi-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+          <div class="video-grid">
+            <div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=zpVOoKH2AzI" target="_blank" rel="noopener noreferrer" aria-label="Tonton Paku, Lilin & Sendok Logam di YouTube">
+              <img src="https://img.youtube.com/vi/zpVOoKH2AzI/hqdefault.jpg" alt="Paku, Lilin & Sendok Logam" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Paku, Lilin & Sendok Logam.</strong> Lilin meleleh berurutan sepanjang sendok logam yang dipanaskan — kalor merambat lewat konduksi.</p>
+          </div><div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=TomhGeGW0T4" target="_blank" rel="noopener noreferrer" aria-label="Tonton Batang Logam vs Batang Kaca di YouTube">
+              <img src="https://img.youtube.com/vi/TomhGeGW0T4/hqdefault.jpg" alt="Batang Logam vs Batang Kaca" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Batang Logam vs Batang Kaca.</strong> Perbandingan laju konduksi kalor pada logam (konduktor baik) dan kaca (isolator).</p>
+          </div>
+          </div>
+        </div>
+        <div class="formula-card">
+          <h4><i class="fa-solid fa-ruler"></i> Laju Kalor Konduksi</h4>
+          <div class="formula-main">Q/t = k · A · ΔT / L</div>
+          <p class="formula-legend"><span>Q/t</span> = laju kalor (J/s = Watt), <span>k</span> = konduktivitas termal bahan (W/m·K), <span>A</span> = luas penampang (m²), <span>ΔT</span> = beda suhu (K), <span>L</span> = panjang/tebal bahan (m).</p>
+        </div>
+
+        <h4 style="margin:18px 0 6px;">2. Konveksi</h4>
+        <p>Konveksi adalah perpindahan kalor melalui zat cair atau gas yang disertai perpindahan partikelnya (aliran). Ketika bagian bawah fluida dipanaskan, partikel di sana bergerak lebih cepat dan saling menjauh, sehingga massa jenisnya mengecil dan menjadi lebih ringan dibanding fluida di sekitarnya yang masih dingin. Fluida yang lebih ringan ini kemudian naik, sementara fluida dingin yang lebih rapat turun menggantikannya — proses naik-turun inilah yang membentuk arus konveksi yang terus berputar selama pemanasan berlangsung.</p>
+        <p>Konveksi dapat terjadi secara alami (konveksi alamiah), seperti air yang dipanaskan dalam panci atau angin darat dan angin laut yang terbentuk karena perbedaan suhu antara daratan dan lautan; maupun dipaksa dengan bantuan alat seperti kipas atau pompa (konveksi paksa), misalnya pada sistem pendingin mesin mobil atau AC ruangan. Fenomena angin laut terjadi pada siang hari ketika daratan lebih cepat panas daripada laut, sehingga udara di atas daratan naik dan digantikan oleh udara dingin dari laut — angin pun berhembus dari laut ke darat. Pada malam hari terjadi sebaliknya (angin darat), karena daratan lebih cepat melepaskan panas dan mendingin lebih dulu daripada laut.</p>
+        <figure class="illust">
+          <img src="assets/ilustrasi_konveksi.svg" alt="Ilustrasi arus konveksi pada fluida yang dipanaskan">
+          <figcaption>Gambar 5. Konveksi — fluida panas naik, fluida dingin turun, membentuk arus sirkulasi.</figcaption>
+        </figure>
+        <figure class="illust illust-real">
+          <span class="real-badge"><i class="fa-solid fa-camera"></i> Foto Nyata</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/2008-07-05_Water_boiling_in_cooking_pot.jpg?width=700" alt="Foto air mendidih dalam panci, contoh konveksi nyata" loading="lazy">
+          <figcaption>Gambar 5b. Air mendidih dalam panci — gelembung yang naik menunjukkan arus konveksi secara langsung — foto: Wikimedia Commons.</figcaption>
+        </figure>
+        <div class="materi-video">
+          <div class="materi-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+          <div class="video-grid">
+            <div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=MpbFKvn-1DI" target="_blank" rel="noopener noreferrer" aria-label="Tonton Konveksi dengan Pewarna Makanan di YouTube">
+              <img src="https://img.youtube.com/vi/MpbFKvn-1DI/hqdefault.jpg" alt="Konveksi dengan Pewarna Makanan" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Konveksi dengan Pewarna Makanan.</strong> Air panas dan dingin diberi pewarna berbeda — terlihat jelas arus naik-turunnya.</p>
+          </div><div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=ER_yqFrXgqE" target="_blank" rel="noopener noreferrer" aria-label="Tonton Konveksi Udara dengan Asap di YouTube">
+              <img src="https://img.youtube.com/vi/ER_yqFrXgqE/hqdefault.jpg" alt="Konveksi Udara dengan Asap" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Konveksi Udara dengan Asap.</strong> Asap dupa melacak arus konveksi udara dalam kotak kaca dengan lilin di salah satu cerobong.</p>
+          </div>
+          </div>
+        </div>
+        <div class="formula-card">
+          <h4><i class="fa-solid fa-water"></i> Laju Kalor Konveksi</h4>
+          <div class="formula-main">Q/t = h · A · ΔT</div>
+          <p class="formula-legend"><span>Q/t</span> = laju kalor (J/s = Watt), <span>h</span> = koefisien konveksi (W/m²·K), <span>A</span> = luas permukaan yang bersentuhan dengan fluida (m²), <span>ΔT</span> = beda suhu permukaan dan fluida (K).</p>
+        </div>
+
+        <h4 style="margin:18px 0 6px;">3. Radiasi</h4>
+        <p>Radiasi adalah perpindahan kalor tanpa memerlukan medium, melalui gelombang elektromagnetik (terutama inframerah) — sehingga dapat terjadi bahkan di ruang hampa udara sekalipun, seperti ruang angkasa antara Matahari dan Bumi yang jaraknya sekitar 150 juta kilometer dan sama sekali tidak berisi zat perantara. Setiap benda yang bersuhu di atas nol mutlak sesungguhnya selalu memancarkan radiasi termal, hanya saja pada benda bersuhu rendah radiasinya berupa gelombang inframerah yang tidak terlihat mata; pada benda yang sangat panas (seperti bara api atau lampu pijar), sebagian radiasinya masuk ke rentang cahaya tampak sehingga kita bisa melihatnya bersinar.</p>
+        <p>Warna dan tekstur permukaan memengaruhi seberapa banyak radiasi yang diserap atau dipantulkan suatu benda. Permukaan gelap dan kusam cenderung menyerap (dan pada suhu tinggi, memancarkan) radiasi lebih baik dibanding permukaan terang dan mengilap yang cenderung memantulkan radiasi. Inilah alasan pakaian berwarna gelap terasa lebih panas saat dipakai di bawah terik matahari dibanding pakaian berwarna terang, serta mengapa termos dilapisi permukaan mengilap di bagian dalamnya — untuk memantulkan kembali radiasi panas dan menjaga suhu isinya tetap stabil.</p>
+        <figure class="illust">
+          <img src="assets/ilustrasi_radiasi.svg" alt="Ilustrasi radiasi kalor dari matahari menuju bumi melalui ruang hampa">
+          <figcaption>Gambar 6. Radiasi — energi panas berpindah lewat gelombang elektromagnetik, tanpa memerlukan medium.</figcaption>
+        </figure>
+        <figure class="illust illust-real">
+          <span class="real-badge"><i class="fa-solid fa-camera"></i> Foto Nyata</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg?width=700" alt="Foto matahari oleh NASA Solar Dynamics Observatory" loading="lazy">
+          <figcaption>Gambar 6b. Foto Matahari oleh NASA Solar Dynamics Observatory — sumber radiasi kalor terbesar bagi Bumi.</figcaption>
+        </figure>
+        <div class="materi-video">
+          <div class="materi-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+          <div class="video-grid">
+            <div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=AZWgDUy4dC4" target="_blank" rel="noopener noreferrer" aria-label="Tonton Penyerapan Radiasi Termal di YouTube">
+              <img src="https://img.youtube.com/vi/AZWgDUy4dC4/hqdefault.jpg" alt="Penyerapan Radiasi Termal" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Penyerapan Radiasi Termal.</strong> Permukaan gelap menyerap radiasi lebih banyak dibanding permukaan terang.</p>
+          </div><div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=ClRrU6JuBOc" target="_blank" rel="noopener noreferrer" aria-label="Tonton Kubus Leslie — Emisi Radiasi di YouTube">
+              <img src="https://img.youtube.com/vi/ClRrU6JuBOc/hqdefault.jpg" alt="Kubus Leslie — Emisi Radiasi" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Kubus Leslie — Emisi Radiasi.</strong> Empat permukaan berbeda pada satu kubus memancarkan radiasi dengan intensitas berbeda.</p>
+          </div>
+          </div>
+        </div>
+        <div class="formula-card">
+          <h4><i class="fa-solid fa-sun"></i> Laju Kalor Radiasi (Hukum Stefan–Boltzmann)</h4>
+          <div class="formula-main">P = σ · A · T⁴</div>
+          <p class="formula-legend"><span>P</span> = daya radiasi (Watt), <span>σ</span> = konstanta Stefan–Boltzmann (5,67×10⁻⁸ W/m²K⁴), <span>A</span> = luas permukaan benda (m²), <span>T</span> = suhu mutlak benda (K).</p>
+        </div>
+        <p>Perhatikan bahwa daya radiasi berbanding lurus dengan pangkat empat suhu mutlak (T⁴) — artinya jika suhu benda dinaikkan dua kali lipat (dalam Kelvin), daya radiasinya akan meningkat 2⁴ = 16 kali lipat! Karena hubungan pangkat tinggi inilah, benda-benda yang sangat panas seperti permukaan Matahari (sekitar 5.778 K) memancarkan energi radiasi yang luar biasa besar dibanding benda-benda bersuhu ruangan biasa.</p>
+        <div class="callout"><i class="fa-solid fa-globe"></i> Kaitan dengan pemanasan global: efek rumah kaca terjadi karena gas-gas tertentu (seperti karbon dioksida dan metana) di atmosfer menyerap radiasi inframerah yang seharusnya dipantulkan Bumi kembali ke angkasa, sehingga kalor terperangkap di atmosfer dan suhu rata-rata permukaan Bumi meningkat dari waktu ke waktu.</div>
+        <div class="fun-fact"><span class="ff-label"><i class="fa-solid fa-star"></i> Tahukah Kamu?</span>Radiasi Matahari membutuhkan waktu sekitar 8 menit 20 detik untuk mencapai Bumi meski merambat dengan kecepatan cahaya (300.000 km/detik) — artinya cahaya dan panas yang kamu rasakan saat ini sebenarnya "berumur" lebih dari 8 menit, dipancarkan Matahari beberapa menit sebelum kamu merasakannya!</div>
+      </div>
+
+      <div class="materi-block" data-topic="asas">
+        <h3><i class="fa-solid fa-scale-balanced"></i> D. Asas Black</h3>
+        <p>Asas Black adalah prinsip yang menyatakan bahwa dalam sistem tertutup, jumlah kalor yang dilepas oleh benda bersuhu lebih tinggi sama dengan jumlah kalor yang diterima oleh benda bersuhu lebih rendah, hingga keduanya mencapai kesetimbangan termal (suhu akhir yang sama). Prinsip ini pertama kali dikemukakan oleh Joseph Black (1728–1799), ahli kimia dan fisikawan asal Skotlandia yang juga dikenal sebagai penemu konsep kalor laten dan kapasitas kalor. Penemuan Black menjadi tonggak penting dalam sejarah termodinamika, karena untuk pertama kalinya kalor diperlakukan sebagai besaran terukur yang bisa dihitung secara kuantitatif, bukan sekadar "rasa panas" yang subjektif.</p>
+        <p>Sekilas prinsip ini terdengar sederhana, namun maknanya sangat mendalam: kalor tidak pernah "hilang" begitu saja, ia hanya berpindah dari satu benda ke benda lain. Ini merupakan penerapan langsung dari hukum kekekalan energi dalam konteks termal. Bayangkan segelas air panas dituang ke dalam gelas berisi air dingin: air panas akan melepaskan sebagian energinya (suhunya turun), sementara air dingin menyerap energi tersebut (suhunya naik), sampai akhirnya kedua bagian air memiliki suhu yang persis sama — inilah kesetimbangan termal. Yang menarik, suhu akhir campuran ini selalu berada di antara suhu awal kedua zat, tidak pernah lebih tinggi dari suhu zat yang lebih panas maupun lebih rendah dari suhu zat yang lebih dingin.</p>
+        <figure class="illust">
+          <img src="assets/ilustrasi_asas_black.svg" alt="Ilustrasi dua zat bersuhu berbeda mencapai kesetimbangan termal">
+          <figcaption>Gambar 7. Kalor yang dilepas zat bersuhu tinggi (A) sama dengan kalor yang diterima zat bersuhu rendah (B), hingga tercapai suhu akhir yang sama.</figcaption>
+        </figure>
+        <figure class="illust illust-real">
+          <span class="real-badge"><i class="fa-solid fa-camera"></i> Foto Nyata</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Laboratory_thermometer-01.jpg?width=700" alt="Foto termometer laboratorium untuk mengukur suhu campuran" loading="lazy">
+          <figcaption>Gambar 7b. Termometer laboratorium yang digunakan untuk mengukur suhu campuran zat pada percobaan Asas Black — foto: Wikimedia Commons.</figcaption>
+        </figure>
+        <div class="materi-video">
+          <div class="materi-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+          <div class="video-grid">
+            <div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=MupX8Dbz-VE" target="_blank" rel="noopener noreferrer" aria-label="Tonton Mencampur Air Panas dan Dingin di YouTube">
+              <img src="https://img.youtube.com/vi/MupX8Dbz-VE/hqdefault.jpg" alt="Mencampur Air Panas dan Dingin" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Mencampur Air Panas dan Dingin.</strong> Dua air bersuhu berbeda dicampur hingga mencapai kesetimbangan termal.</p>
+          </div><div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=loKCAGNi1aI" target="_blank" rel="noopener noreferrer" aria-label="Tonton Kalorimetri dengan Berbagai Logam di YouTube">
+              <img src="https://img.youtube.com/vi/loKCAGNi1aI/hqdefault.jpg" alt="Kalorimetri dengan Berbagai Logam" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Kalorimetri dengan Berbagai Logam.</strong> Sampel logam berbeda dicelupkan ke air untuk mengukur kalor jenisnya lewat Asas Black.</p>
+          </div>
+          </div>
+        </div>
+        <div class="formula-card">
+          <h4><i class="fa-solid fa-scale-balanced"></i> Rumus Asas Black</h4>
+          <div class="formula-main">Q lepas = Q terima &nbsp;→&nbsp; m₁c₁(T₁ − T akhir) = m₂c₂(T akhir − T₂)</div>
+          <p class="formula-legend"><span>m₁, m₂</span> = massa zat (kg), <span>c₁, c₂</span> = kalor jenis zat (J/kg°C), <span>T₁</span> = suhu awal zat panas (°C), <span>T₂</span> = suhu awal zat dingin (°C), <span>T akhir</span> = suhu campuran saat setimbang (°C).</p>
+        </div>
+        <p>Perlu diperhatikan, rumus di atas berlaku untuk sistem tertutup yang terisolasi sempurna dari lingkungan — artinya tidak ada kalor yang bocor keluar wadah selama proses pencampuran berlangsung. Dalam praktiknya di laboratorium, asumsi ini didekati dengan menggunakan kalorimeter, yaitu wadah berdinding ganda dengan lapisan isolator di antaranya yang meminimalkan kebocoran kalor ke udara sekitar. Jika sistem tidak benar-benar tertutup, sebagian kalor akan hilang ke lingkungan sehingga suhu akhir hasil pengukuran bisa sedikit berbeda dari hasil perhitungan teoretis.</p>
+        <p>Asas Black memiliki banyak penerapan praktis: menghitung suhu akhir campuran dua zat cair (misalnya mencampur air panas dan dingin untuk mandi), menentukan kalor jenis suatu logam yang tidak diketahui dengan mencelupkannya ke air yang sudah diketahui suhu dan massanya, hingga merancang sistem pendingin dan pemanas industri yang harus memperhitungkan pertukaran kalor antar-fluida secara presisi.</p>
+        <div class="callout"><i class="fa-solid fa-flask-vial"></i> Ingin membuktikan Asas Black secara interaktif? Coba hitung sendiri suhu akhir campuran di <a href="virtual-lab.html">Virtual Lab</a>, lengkap dengan video demonstrasi nyata.</div>
+        <div class="fun-fact"><span class="ff-label"><i class="fa-solid fa-star"></i> Tahukah Kamu?</span>Joseph Black menemukan konsep kalor laten secara tidak sengaja ketika mengamati bahwa es yang meleleh di ruangan hangat butuh waktu jauh lebih lama untuk mencapai suhu ruangan dibanding yang diperkirakan — ia menyimpulkan sebagian besar kalor "tersembunyi" (bahasa Latin: latens) digunakan untuk mengubah wujud, bukan menaikkan suhu.</div>
+      </div>
+
+      <div class="materi-block" data-topic="pemuaian">
+        <h3><i class="fa-solid fa-arrows-left-right-to-line"></i> E. Pemuaian</h3>
+        <p>Pemuaian adalah bertambahnya ukuran suatu benda (panjang, luas, atau volume) akibat kenaikan suhu. Sebaliknya, penurunan suhu menyebabkan penyusutan (pemuaian negatif). Fenomena ini terjadi karena ketika suatu benda menerima kalor, partikel-partikel penyusunnya bergetar lebih kuat dan lebih cepat, sehingga jarak rata-rata antarpartikel bertambah — walau setiap partikel sesungguhnya masih berada di sekitar posisi setimbangnya, akumulasi dari miliaran partikel yang saling menjauh inilah yang membuat benda secara keseluruhan tampak "membesar". Besarnya pemuaian bergantung pada jenis zat, yang dinyatakan dengan koefisien muai — semakin besar koefisien muai suatu zat, semakin besar pula perubahan ukurannya untuk kenaikan suhu yang sama.</p>
+        <p>Pemuaian bukan hanya terjadi pada zat padat; zat cair dan gas juga mengalami pemuaian, bahkan umumnya jauh lebih besar dibanding zat padat karena partikel dalam zat cair dan gas lebih longgar terikat. Inilah sebabnya termometer zat cair bisa bekerja — raksa atau alkohol di dalamnya memuai jauh lebih signifikan dibanding pipa kaca yang membungkusnya, sehingga perubahan volume zat cair tersebut tampak jelas sebagai kenaikan permukaan dalam pipa kapiler yang sempit.</p>
+
+        <h4 style="margin:18px 0 6px;">1. Pemuaian Panjang</h4>
+        <p>Pemuaian panjang adalah pertambahan panjang suatu benda padat berbentuk batang atau kawat akibat kenaikan suhu. Setiap jenis logam memiliki koefisien muai panjang (α) yang berbeda — misalnya aluminium memuai kira-kira dua kali lebih besar dibanding besi untuk kenaikan suhu yang sama. Perbedaan inilah yang dimanfaatkan dalam bimetal, yaitu dua lempeng logam berbeda jenis yang direkatkan menjadi satu; ketika dipanaskan, salah satu logam memuai lebih besar dari yang lain sehingga lempeng gabungan tersebut melengkung. Prinsip bimetal inilah yang bekerja di dalam termostat setrika dan alarm kebakaran otomatis.</p>
+        <div class="formula-card">
+          <h4><i class="fa-solid fa-ruler-horizontal"></i> Pemuaian Panjang</h4>
+          <div class="formula-main">ΔL = L₀ · α · ΔT &nbsp;→&nbsp; Lt = L₀(1 + α·ΔT)</div>
+          <p class="formula-legend"><span>ΔL</span> = pertambahan panjang (m), <span>L₀</span> = panjang mula-mula (m), <span>α</span> = koefisien muai panjang (/°C), <span>ΔT</span> = perubahan suhu (°C), <span>Lt</span> = panjang akhir (m).</p>
+        </div>
+
+        <h4 style="margin:18px 0 6px;">2. Pemuaian Luas</h4>
+        <p>Pemuaian luas terjadi pada benda padat berbentuk lempeng atau bidang datar yang memuai ke dua arah sekaligus (panjang dan lebar). Karena pemuaian terjadi pada dua dimensi, koefisien muai luas (β) bernilai dua kali koefisien muai panjang (β = 2α). Contohnya kaca jendela yang dipasang dengan sedikit celah pada bingkainya agar tidak retak ketika memuai akibat panas matahari, atau lempeng logam atap seng yang bisa melengkung jika dipasang terlalu rapat tanpa ruang muai.</p>
+        <div class="formula-card">
+          <h4><i class="fa-solid fa-vector-square"></i> Pemuaian Luas</h4>
+          <div class="formula-main">ΔA = A₀ · β · ΔT &nbsp;(β = 2α)</div>
+          <p class="formula-legend"><span>ΔA</span> = pertambahan luas (m²), <span>A₀</span> = luas mula-mula (m²), <span>β</span> = koefisien muai luas (/°C), <span>ΔT</span> = perubahan suhu (°C).</p>
+        </div>
+
+        <h4 style="margin:18px 0 6px;">3. Pemuaian Volume</h4>
+        <p>Pemuaian volume terjadi pada benda padat tiga dimensi, serta pada zat cair dan gas yang selalu memuai ke segala arah. Karena melibatkan tiga dimensi sekaligus, koefisien muai volume (γ) bernilai tiga kali koefisien muai panjang (γ = 3α). Contoh nyata pemuaian volume adalah air raksa dalam termometer yang memuai ke segala arah dalam bohlam kaca di ujung bawah termometer, atau mengapa botol kaca berisi cairan tidak boleh diisi penuh-penuh sebelum dibekukan/dipanaskan agar tidak pecah akibat perubahan volume isinya.</p>
+        <div class="formula-card">
+          <h4><i class="fa-solid fa-cube"></i> Pemuaian Volume</h4>
+          <div class="formula-main">ΔV = V₀ · γ · ΔT &nbsp;(γ = 3α)</div>
+          <p class="formula-legend"><span>ΔV</span> = pertambahan volume (m³), <span>V₀</span> = volume mula-mula (m³), <span>γ</span> = koefisien muai volume (/°C), <span>ΔT</span> = perubahan suhu (°C).</p>
+        </div>
+
+        <figure class="illust">
+          <img src="assets/gambar_pemuaian.png" alt="Ilustrasi pemuaian panjang pada rel kereta api">
+          <figcaption>Gambar 8. Celah sambungan rel kereta api sengaja dibuat untuk mengantisipasi pemuaian panjang saat suhu meningkat.</figcaption>
+        </figure>
+        <figure class="illust illust-real">
+          <span class="real-badge"><i class="fa-solid fa-camera"></i> Foto Nyata</span>
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Track_Rail_Expansion_Joint.JPG?width=700" alt="Foto sambungan ekspansi rel kereta api sungguhan" loading="lazy">
+          <figcaption>Gambar 8b. Sambungan ekspansi rel kereta api yang sesungguhnya — celah ini menutup saat rel memuai di siang hari — foto: Wikimedia Commons.</figcaption>
+        </figure>
+        <div class="materi-video">
+          <div class="materi-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+          <div class="video-grid">
+            <div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=BmAwFTtisZY" target="_blank" rel="noopener noreferrer" aria-label="Tonton Bola dan Cincin Logam di YouTube">
+              <img src="https://img.youtube.com/vi/BmAwFTtisZY/hqdefault.jpg" alt="Bola dan Cincin Logam" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Bola dan Cincin Logam.</strong> Bola logam yang semula pas melewati cincin menjadi tersangkut setelah dipanaskan karena memuai.</p>
+          </div><div>
+            <a class="video-thumb-link" href="https://www.youtube.com/watch?v=82FPQ6z8vcE" target="_blank" rel="noopener noreferrer" aria-label="Tonton Strip Bimetal Melengkung di YouTube">
+              <img src="https://img.youtube.com/vi/82FPQ6z8vcE/hqdefault.jpg" alt="Strip Bimetal Melengkung" loading="lazy">
+              <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+              <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+            </a>
+            <p class="materi-video-caption"><strong>Strip Bimetal Melengkung.</strong> Dua logam berbeda direkatkan menjadi satu — melengkung saat dipanaskan karena laju muai berbeda.</p>
+          </div>
+          </div>
+        </div>
+        <p>Dalam dunia teknik, pemuaian adalah faktor yang wajib diperhitungkan agar suatu konstruksi tidak rusak akibat perubahan suhu. Rel kereta api dipasang dengan celah sambungan agar tidak melengkung saat memuai di siang hari yang terik. Jembatan-jembatan besar dilengkapi sambungan ekspansi (expansion joint) berbentuk gerigi logam yang dapat merenggang dan merapat mengikuti perubahan suhu harian maupun musiman. Kabel listrik tegangan tinggi sengaja dipasang agak kendur di antara tiang-tiangnya, karena pada malam yang dingin kabel akan menyusut dan menegang, sementara di siang hari yang panas kabel memuai dan mengendur secara alami. Bahkan pemasangan ubin lantai pun biasanya menyisakan celah tipis (nat) di antara ubin untuk mengakomodasi pemuaian akibat perubahan suhu ruangan.</p>
+        <div class="callout"><i class="fa-solid fa-lightbulb"></i> Penerapan nyata lainnya: bimetal pada termostat setrika dan rice cooker, sambungan pipa gas/air yang diberi ruang muai, serta ban kereta yang dipasangkan ke roda dalam keadaan panas (shrink fitting) agar mengunci erat setelah mendingin dan menyusut.</div>
+        <div class="fun-fact"><span class="ff-label"><i class="fa-solid fa-star"></i> Tahukah Kamu?</span>Menara Eiffel di Paris bisa berubah tinggi hingga sekitar 15 cm antara musim dingin dan musim panas akibat pemuaian struktur besinya — bahkan pada satu hari yang sama, sisi menara yang terkena sinar matahari langsung bisa memuai lebih besar dibanding sisi yang teduh, membuat puncaknya sedikit "miring" menjauhi matahari!</div>
+      </div>
+
+      <div class="materi-block" data-topic="perpindahan" style="border-image:linear-gradient(180deg, var(--t-suhu), var(--t-kalor), var(--t-perpindahan), var(--t-asas), var(--t-pemuaian)) 1; border-left:6px solid; background:linear-gradient(155deg, #ffffff 0%, var(--paper-dim) 160%);">
+        <h3><i class="fa-solid fa-microchip"></i> F. Penerapan Terpadu dalam Teknologi Modern</h3>
+        <p>Kelima konsep yang sudah dipelajari — suhu, kalor, perpindahan kalor, Asas Black, dan pemuaian — jarang bekerja sendiri-sendiri. Hampir semua teknologi termal di sekitar kita adalah kombinasi dari beberapa prinsip sekaligus. Memahami keterpaduan ini membantu kita melihat fisika bukan sebagai daftar rumus terpisah, melainkan satu sistem konsep yang saling mendukung.</p>
+        <ul>
+          <li><strong>Termos (vacuum flask)</strong> — memadukan ketiga jenis perpindahan kalor sekaligus untuk menjaga suhu isinya. Ruang hampa di antara dua dinding kaca mencegah konduksi dan konveksi (karena keduanya butuh medium), sementara lapisan mengilap di permukaan dalam memantulkan radiasi kembali ke isinya alih-alih menyerapnya.</li>
+          <li><strong>Pendingin ruangan (AC) dan kulkas</strong> — memanfaatkan kalor laten perubahan wujud zat pendingin (refrigeran): zat ini menyerap kalor besar-besaran saat menguap di dalam ruangan/kulkas (membuatnya terasa dingin), lalu melepaskan kalor tersebut saat mengembun kembali di bagian luar unit — persis prinsip kalor laten uap dan kondensasi yang sudah kamu pelajari di bagian B.</li>
+          <li><strong>Heat sink prosesor komputer</strong> — sirip-sirip logam beraluminium/tembaga dirancang dengan luas permukaan sebesar mungkin agar konduksi dari chip ke heat sink dan konveksi dari heat sink ke udara sekitar (dibantu kipas) berlangsung secepat mungkin, mencegah prosesor kepanasan.</li>
+          <li><strong>Panel surya termal (solar water heater)</strong> — pelat penyerap berwarna gelap menyerap radiasi Matahari secara maksimal (ingat: permukaan gelap menyerap radiasi lebih baik), lalu kalor tersebut dipindahkan ke air lewat konduksi pada pipa logam, dan disebarkan ke seluruh tangki lewat konveksi alami.</li>
+          <li><strong>Termostat bimetal pada setrika dan rice cooker</strong> — memanfaatkan perbedaan koefisien muai dua logam berbeda (pemuaian) untuk memutus otomatis aliran listrik ketika suhu mencapai batas tertentu, karena lempeng bimetal melengkung dan membuka kontak saklar.</li>
+          <li><strong>Kalorimeter industri dan kedokteran</strong> — menerapkan Asas Black secara presisi untuk mengukur kandungan energi makanan (kalori), mengukur kalor reaksi kimia, hingga mengkalibrasi alat-alat medis yang sensitif terhadap suhu tubuh pasien.</li>
+        </ul>
+        <div class="callout"><i class="fa-solid fa-lightbulb"></i> Coba amati sendiri: alat-alat rumah tangga apa lagi di sekitarmu yang sebenarnya memanfaatkan lebih dari satu konsep termal sekaligus? Diskusikan dengan temanmu di bagian Pertanyaan Reflektif pada LKPD.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RUMUS ============ -->
+  <section id="rumus">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><i class="fa-solid fa-square-root-variable"></i> Bagian 2</p>
+        <h2>Rumus</h2>
+        <p>Kumpulan rumus inti yang perlu dikuasai, lengkap dengan keterangan setiap lambang.</p>
+      </div>
+
+      <div class="formula-card" data-topic="suhu">
+        <h4><i class="fa-solid fa-thermometer-half"></i> Konversi Suhu (acuan Celsius)</h4>
+        <div class="formula-main">°F = (9/5)·°C + 32 &nbsp;|&nbsp; °R = (4/5)·°C &nbsp;|&nbsp; K = °C + 273</div>
+        <p class="formula-legend"><span>°C, °F, °R, K</span> = nilai suhu pada masing-masing skala.</p>
+      </div>
+
+      <div class="formula-card" data-topic="kalor">
+        <h4><i class="fa-solid fa-fire"></i> Kalor untuk Menaikkan/Menurunkan Suhu</h4>
+        <div class="formula-main">Q = m · c · ΔT</div>
+        <p class="formula-legend"><span>Q</span> = kalor (J), <span>m</span> = massa (kg), <span>c</span> = kalor jenis (J/kg°C), <span>ΔT</span> = perubahan suhu (°C).</p>
+      </div>
+
+      <div class="formula-card" data-topic="kalor">
+        <h4><i class="fa-solid fa-snowflake"></i> Kalor untuk Perubahan Wujud</h4>
+        <div class="formula-main">Q = m · L</div>
+        <p class="formula-legend"><span>Q</span> = kalor (J), <span>m</span> = massa (kg), <span>L</span> = kalor laten lebur/uap (J/kg).</p>
+      </div>
+
+      <div class="formula-card" data-topic="perpindahan">
+        <h4><i class="fa-solid fa-ruler"></i> Laju Kalor Konduksi</h4>
+        <div class="formula-main">Q/t = k · A · ΔT / L</div>
+        <p class="formula-legend"><span>k</span> = konduktivitas termal (W/m·K), <span>A</span> = luas penampang (m²), <span>ΔT</span> = beda suhu (K), <span>L</span> = panjang bahan (m).</p>
+      </div>
+
+      <div class="formula-card" data-topic="perpindahan">
+        <h4><i class="fa-solid fa-water"></i> Laju Kalor Konveksi</h4>
+        <div class="formula-main">Q/t = h · A · ΔT</div>
+        <p class="formula-legend"><span>h</span> = koefisien konveksi (W/m²·K), <span>A</span> = luas permukaan (m²), <span>ΔT</span> = beda suhu permukaan–fluida (K).</p>
+      </div>
+
+      <div class="formula-card" data-topic="perpindahan">
+        <h4><i class="fa-solid fa-sun"></i> Laju Kalor Radiasi (Stefan–Boltzmann)</h4>
+        <div class="formula-main">P = σ · A · T⁴</div>
+        <p class="formula-legend"><span>σ</span> = 5,67×10⁻⁸ W/m²K⁴, <span>A</span> = luas permukaan (m²), <span>T</span> = suhu mutlak (K).</p>
+      </div>
+
+      <div class="formula-card" data-topic="asas">
+        <h4><i class="fa-solid fa-scale-balanced"></i> Asas Black</h4>
+        <div class="formula-main">m₁c₁(T₁ − Takhir) = m₂c₂(Takhir − T₂)</div>
+        <p class="formula-legend">Kalor yang dilepas benda bersuhu tinggi sama dengan kalor yang diterima benda bersuhu rendah pada sistem tertutup.</p>
+      </div>
+
+      <div class="formula-card" data-topic="pemuaian">
+        <h4><i class="fa-solid fa-ruler-horizontal"></i> Pemuaian Panjang</h4>
+        <div class="formula-main">ΔL = L₀ · α · ΔT &nbsp;→&nbsp; Lt = L₀(1 + α·ΔT)</div>
+        <p class="formula-legend"><span>ΔL</span> = pertambahan panjang (m), <span>L₀</span> = panjang mula-mula (m), <span>α</span> = koefisien muai panjang (/°C), <span>ΔT</span> = perubahan suhu (°C).</p>
+      </div>
+
+      <div class="formula-card" data-topic="pemuaian">
+        <h4><i class="fa-solid fa-vector-square"></i> Pemuaian Luas & Volume</h4>
+        <div class="formula-main">ΔA = A₀ · β · ΔT &nbsp;(β = 2α) &nbsp;|&nbsp; ΔV = V₀ · γ · ΔT &nbsp;(γ = 3α)</div>
+        <p class="formula-legend"><span>β</span> = koefisien muai luas, <span>γ</span> = koefisien muai volume, keduanya diturunkan dari koefisien muai panjang α.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTOH SOAL ============ -->
+  <section id="contoh-soal">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><i class="fa-solid fa-pen-ruler"></i> Bagian 3</p>
+        <h2>Contoh Soal</h2>
+        <p>Klik pada setiap soal untuk melihat langkah penyelesaiannya.</p>
+      </div>
+
+      <div class="soal">
+        <div class="soal-q"><span><span class="qn">Soal 1 —</span> Suatu benda memiliki suhu 40°C. Berapakah suhu tersebut jika dinyatakan dalam Fahrenheit dan Kelvin?</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="soal-a"><div class="soal-a-inner">
+          <div class="step"><span class="label">Diketahui</span><br>°C = 40</div>
+          <div class="step"><span class="label">Fahrenheit</span><br>°F = (9/5 × 40) + 32 = 72 + 32 = 104°F</div>
+          <div class="step"><span class="label">Kelvin</span><br>K = 40 + 273 = 313 K</div>
+          <div class="step"><span class="label">Jawaban</span><br>Suhu benda tersebut adalah <strong>104°F</strong> dan <strong>313 K</strong>.</div>
+        </div></div>
+      </div>
+
+      <div class="soal">
+        <div class="soal-q"><span><span class="qn">Soal 2 —</span> Sebanyak 2 kg air dipanaskan dari 25°C menjadi 75°C. Jika kalor jenis air 4.200 J/kg°C, berapa kalor yang dibutuhkan?</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="soal-a"><div class="soal-a-inner">
+          <div class="step"><span class="label">Diketahui</span><br>m = 2 kg, c = 4.200 J/kg°C, ΔT = 75 − 25 = 50°C</div>
+          <div class="step"><span class="label">Rumus</span><br>Q = m · c · ΔT</div>
+          <div class="step"><span class="label">Perhitungan</span><br>Q = 2 × 4.200 × 50 = 420.000 J = 420 kJ</div>
+          <div class="step"><span class="label">Jawaban</span><br>Kalor yang dibutuhkan adalah <strong>420.000 Joule</strong>.</div>
+        </div></div>
+      </div>
+
+      <div class="soal">
+        <div class="soal-q"><span><span class="qn">Soal 3 —</span> Sebatang besi panjangnya 4 m pada suhu 20°C. Jika koefisien muai panjang besi 0,000012 /°C dan suhu naik menjadi 80°C, berapa panjang besi setelah pemuaian?</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="soal-a"><div class="soal-a-inner">
+          <div class="step"><span class="label">Diketahui</span><br>L₀ = 4 m, α = 0,000012 /°C, ΔT = 80 − 20 = 60°C</div>
+          <div class="step"><span class="label">Rumus</span><br>Lt = L₀(1 + α·ΔT)</div>
+          <div class="step"><span class="label">Perhitungan</span><br>Lt = 4 × (1 + 0,000012 × 60) = 4 × 1,00072 = 4,00288 m</div>
+          <div class="step"><span class="label">Jawaban</span><br>Panjang besi setelah pemuaian adalah <strong>4,00288 m</strong> (bertambah 2,88 mm).</div>
+        </div></div>
+      </div>
+
+      <div class="soal">
+        <div class="soal-q"><span><span class="qn">Soal 4 —</span> Logam 0,5 kg bersuhu 90°C dimasukkan ke 1 kg air bersuhu 25°C (c air = 4.200 J/kg°C). Jika suhu akhir campuran 30°C, berapa kalor jenis logam tersebut? (Asas Black)</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="soal-a"><div class="soal-a-inner">
+          <div class="step"><span class="label">Diketahui</span><br>m logam = 0,5 kg, T logam = 90°C; m air = 1 kg, T air = 25°C; T akhir = 30°C</div>
+          <div class="step"><span class="label">Prinsip</span><br>Q lepas (logam) = Q terima (air)</div>
+          <div class="step"><span class="label">Perhitungan</span><br>m_L · c_L · (90−30) = m_air · c_air · (30−25)<br>0,5 · c_L · 60 = 1 · 4.200 · 5<br>30 · c_L = 21.000<br>c_L = 700 J/kg°C</div>
+          <div class="step"><span class="label">Jawaban</span><br>Kalor jenis logam tersebut adalah <strong>700 J/kg°C</strong>.</div>
+        </div></div>
+      </div>
+
+      <div class="soal">
+        <div class="soal-q"><span><span class="qn">Soal 5 —</span> Sebuah dinding logam luasnya 2 m² dan tebalnya 0,01 m memiliki konduktivitas termal 200 W/m·K. Jika beda suhu kedua sisi dinding 50 K, berapa laju kalor yang merambat melalui dinding tersebut?</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="soal-a"><div class="soal-a-inner">
+          <div class="step"><span class="label">Diketahui</span><br>k = 200 W/m·K, A = 2 m², L = 0,01 m, ΔT = 50 K</div>
+          <div class="step"><span class="label">Rumus</span><br>Q/t = k · A · ΔT / L</div>
+          <div class="step"><span class="label">Perhitungan</span><br>Q/t = 200 × 2 × 50 / 0,01 = 20.000 / 0,01 = 2.000.000 W</div>
+          <div class="step"><span class="label">Jawaban</span><br>Laju kalor konduksi adalah <strong>2.000.000 Watt (2 MW)</strong>.</div>
+        </div></div>
+      </div>
+
+      <div class="soal">
+        <div class="soal-q"><span><span class="qn">Soal 6 —</span> Es 0,3 kg pada suhu 0°C melebur seluruhnya menjadi air. Jika kalor laten lebur es adalah 334.000 J/kg, berapa kalor yang dibutuhkan?</span><i class="fa-solid fa-chevron-down"></i></div>
+        <div class="soal-a"><div class="soal-a-inner">
+          <div class="step"><span class="label">Diketahui</span><br>m = 0,3 kg, L = 334.000 J/kg</div>
+          <div class="step"><span class="label">Rumus</span><br>Q = m · L</div>
+          <div class="step"><span class="label">Perhitungan</span><br>Q = 0,3 × 334.000 = 100.200 J</div>
+          <div class="step"><span class="label">Jawaban</span><br>Kalor yang dibutuhkan adalah <strong>100.200 Joule (100,2 kJ)</strong>.</div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ASESMEN ============ -->
+  <section id="asesmen">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><i class="fa-solid fa-clipboard-check"></i> Bagian 4</p>
+        <h2>Asesmen Mandiri</h2>
+        <p>Jawab tujuh pertanyaan berikut, lalu klik <strong>Periksa Jawaban</strong> untuk melihat skor dan pembahasan singkat.</p>
+      </div>
+
+      <form id="quizForm">
+
+        <div class="quiz" data-correct="b">
+          <p class="qtitle"><span class="qn-badge">1</span>Satuan SI untuk suhu adalah…</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q1" value="a"> Celsius</label>
+            <label><input type="radio" name="q1" value="b"> Kelvin</label>
+            <label><input type="radio" name="q1" value="c"> Fahrenheit</label>
+            <label><input type="radio" name="q1" value="d"> Reamur</label>
+          </div>
+        </div>
+
+        <div class="quiz" data-correct="c">
+          <p class="qtitle"><span class="qn-badge">2</span>Kalor yang diperlukan untuk mengubah wujud zat tanpa mengubah suhunya disebut…</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q2" value="a"> Kalor jenis</label>
+            <label><input type="radio" name="q2" value="b"> Kapasitas kalor</label>
+            <label><input type="radio" name="q2" value="c"> Kalor laten</label>
+            <label><input type="radio" name="q2" value="d"> Kalor spesifik</label>
+          </div>
+        </div>
+
+        <div class="quiz" data-correct="b">
+          <p class="qtitle"><span class="qn-badge">3</span>500 gram air (c = 4.200 J/kg°C) dipanaskan sehingga suhunya naik 10°C. Kalor yang dibutuhkan adalah…</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q3" value="a"> 2.100 J</label>
+            <label><input type="radio" name="q3" value="b"> 21.000 J</label>
+            <label><input type="radio" name="q3" value="c"> 42.000 J</label>
+            <label><input type="radio" name="q3" value="d"> 210.000 J</label>
+          </div>
+        </div>
+
+        <div class="quiz" data-correct="a">
+          <p class="qtitle"><span class="qn-badge">4</span>Koefisien muai luas (β) suatu zat besarnya…</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q4" value="a"> 2 kali koefisien muai panjang (α)</label>
+            <label><input type="radio" name="q4" value="b"> 3 kali koefisien muai panjang (α)</label>
+            <label><input type="radio" name="q4" value="c"> Sama dengan koefisien muai panjang (α)</label>
+            <label><input type="radio" name="q4" value="d"> Setengah dari koefisien muai panjang (α)</label>
+          </div>
+        </div>
+
+        <div class="quiz" data-correct="d">
+          <p class="qtitle"><span class="qn-badge">5</span>Celah pada sambungan rel kereta api sengaja dibuat renggang dengan tujuan…</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q5" value="a"> Menghemat bahan baku rel</label>
+            <label><input type="radio" name="q5" value="b"> Mempermudah pemasangan rel</label>
+            <label><input type="radio" name="q5" value="c"> Mengurangi gesekan roda kereta</label>
+            <label><input type="radio" name="q5" value="d"> Memberi ruang muai saat rel memuai akibat panas</label>
+          </div>
+        </div>
+
+        <div class="quiz" data-correct="c">
+          <p class="qtitle"><span class="qn-badge">6</span>Gagang sendok logam terasa panas ketika ujungnya dicelupkan ke air mendidih. Peristiwa ini merupakan contoh…</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q6" value="a"> Radiasi</label>
+            <label><input type="radio" name="q6" value="b"> Konveksi</label>
+            <label><input type="radio" name="q6" value="c"> Konduksi</label>
+            <label><input type="radio" name="q6" value="d"> Evaporasi</label>
+          </div>
+        </div>
+
+        <div class="quiz" data-correct="b">
+          <p class="qtitle"><span class="qn-badge">7</span>Panas matahari dapat sampai ke Bumi melalui ruang hampa udara. Ini menunjukkan bahwa perpindahan kalor secara…</p>
+          <div class="quiz-options">
+            <label><input type="radio" name="q7" value="a"> Konduksi memerlukan medium padat</label>
+            <label><input type="radio" name="q7" value="b"> Radiasi tidak memerlukan medium</label>
+            <label><input type="radio" name="q7" value="c"> Konveksi terjadi tanpa partikel</label>
+            <label><input type="radio" name="q7" value="d"> Konduksi terjadi lewat gelombang elektromagnetik</label>
+          </div>
+        </div>
+
+        <div class="quiz-toolbar">
+          <button type="button" id="checkBtn" class="btn btn-primary"><i class="fa-solid fa-check-double"></i> Periksa Jawaban</button>
+          <span id="quiz-result"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span><i class="fa-solid fa-temperature-three-quarters"></i> Suhu · Kalor · Pemuaian — Bahan Ajar Interaktif</span>
+    <span>Tugas Proyek · Mata Kuliah Pengembangan Bahan Ajar</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

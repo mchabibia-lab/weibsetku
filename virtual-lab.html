@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Virtual Lab — Suhu, Kalor & Pemuaian</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-wrap">
+    <a href="index.html#top" class="brand"><i class="fa-solid fa-temperature-three-quarters"></i> Suhu · Kalor · Pemuaian</a>
+    <nav class="links">
+      <a href="index.html#materi">Materi</a>
+      <a href="index.html#rumus">Rumus</a>
+      <a href="index.html#contoh-soal">Contoh Soal</a>
+      <a href="virtual-lab.html" style="color:var(--ink);border-color:var(--gold);">Virtual Lab</a>
+      <a href="index.html#asesmen">Asesmen</a>
+      <a href="LKPD_Suhu_Kalor_Pemuaian.docx">LKPD</a>
+    </nav>
+  </div>
+  <div class="thermal-rule"></div>
+</header>
+
+<main id="top">
+
+  <section class="lab-hero" style="border-top:none;">
+    <div class="container">
+      <p class="eyebrow"><i class="fa-solid fa-flask-vial"></i> Laboratorium Virtual</p>
+      <h1>Uji sendiri konsepnya — <span class="accent-hot">bukan</span> cuma baca teori.</h1>
+      <p class="lede">Empat percobaan interaktif menggantikan simulasi PhET pada LKPD: ubah nilai pada setiap panel, amati animasinya, lalu catat hasilnya ke tabel data di <a href="LKPD_Suhu_Kalor_Pemuaian.docx">LKPD</a>.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0;">
+    <div class="container">
+
+      <div class="tabbar" role="tablist">
+        <button class="tab-btn active" data-tab="kalor-suhu"><i class="fa-solid fa-thermometer-half"></i> 1. Kalor & Suhu</button>
+        <button class="tab-btn" data-tab="perpindahan"><i class="fa-solid fa-wave-square"></i> 2. Perpindahan Kalor</button>
+        <button class="tab-btn" data-tab="asas-black"><i class="fa-solid fa-scale-balanced"></i> 3. Asas Black</button>
+        <button class="tab-btn" data-tab="pemuaian"><i class="fa-solid fa-arrows-left-right-to-line"></i> 4. Pemuaian</button>
+      </div>
+
+      <!-- ======================= TAB 1: KALOR & SUHU ======================= -->
+      <div class="tab-panel active" id="panel-kalor-suhu">
+        <div class="lab-card">
+          <div class="lab-grid">
+            <div class="lab-controls">
+              <h3>Pengaturan Percobaan</h3>
+
+              <label class="ctrl-label">Pilih zat
+                <select id="ks-zat" class="ctrl-select">
+                  <option value="4200">Air (c = 4.200 J/kg°C)</option>
+                  <option value="2000">Minyak goreng (c = 2.000 J/kg°C)</option>
+                  <option value="900">Aluminium (c = 900 J/kg°C)</option>
+                  <option value="450">Besi (c = 450 J/kg°C)</option>
+                  <option value="390">Tembaga (c = 390 J/kg°C)</option>
+                </select>
+              </label>
+
+              <label class="ctrl-label">Massa zat <span class="ctrl-val" id="ks-m-val">1,0 kg</span>
+                <input type="range" id="ks-m" min="0.1" max="5" value="1" step="0.1">
+              </label>
+
+              <label class="ctrl-label">Suhu awal <span class="ctrl-val" id="ks-t0-val">25 °C</span>
+                <input type="range" id="ks-t0" min="-10" max="100" value="25" step="1">
+              </label>
+
+              <label class="ctrl-label">Daya pemanas <span class="ctrl-val" id="ks-p-val">500 W</span>
+                <input type="range" id="ks-p" min="100" max="2000" value="500" step="50">
+              </label>
+
+              <label class="ctrl-label">Waktu pemanasan <span class="ctrl-val" id="ks-time-val">60 s</span>
+                <input type="range" id="ks-time" min="0" max="600" value="60" step="5">
+              </label>
+
+              <button class="btn btn-primary lab-run" id="ks-run"><i class="fa-solid fa-play"></i> Jalankan Simulasi</button>
+            </div>
+
+            <div class="lab-stage">
+              <div class="beaker-wrap">
+                <div class="beaker" id="ks-beaker">
+                  <div class="beaker-fluid" id="ks-fluid"></div>
+                  <div class="heat-glow" id="ks-glow"></div>
+                </div>
+                <div class="flame-icon" id="ks-flame"><i class="fa-solid fa-fire"></i></div>
+              </div>
+              <div class="thermo mini">
+                <div class="thermo-fill" id="ks-thermo-fill"></div>
+                <div class="thermo-bulb"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lab-readout" id="ks-readout">
+            <div class="ro-item"><span>ΔT dihitung</span><strong id="ks-out-dt">—</strong></div>
+            <div class="ro-item"><span>Suhu akhir</span><strong id="ks-out-tf">—</strong></div>
+            <div class="ro-item"><span>Kalor terserap (Q = P·t)</span><strong id="ks-out-q">—</strong></div>
+          </div>
+          <div class="lab-steps" id="ks-steps"></div>
+
+          <div class="lab-video">
+            <div class="lab-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+            <div class="video-grid">
+              <div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=ia0QATYc5jk" target="_blank" rel="noopener noreferrer" aria-label="Tonton Eksperimen Kalor Jenis Air di YouTube">
+                  <img src="https://img.youtube.com/vi/ia0QATYc5jk/hqdefault.jpg" alt="Eksperimen Kalor Jenis Air" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Eksperimen Kalor Jenis Air.</strong> Mengukur kalor jenis air menggunakan pemanas celup dan termometer — prinsip yang sama dengan simulasi di atas.</p>
+              </div><div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=oT-mXy0Hc08" target="_blank" rel="noopener noreferrer" aria-label="Tonton Kurva Pemanasan Es hingga Uap di YouTube">
+                  <img src="https://img.youtube.com/vi/oT-mXy0Hc08/hqdefault.jpg" alt="Kurva Pemanasan Es hingga Uap" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Kurva Pemanasan Es hingga Uap.</strong> Rekaman time-lapse suhu es yang dipanaskan hingga menjadi uap — perhatikan suhu yang tetap datar saat perubahan wujud terjadi.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= TAB 2: PERPINDAHAN KALOR ======================= -->
+      <div class="tab-panel" id="panel-perpindahan">
+
+        <div class="lab-subtabbar">
+          <button class="subtab-btn active" data-sub="konduksi">Konduksi</button>
+          <button class="subtab-btn" data-sub="konveksi">Konveksi</button>
+          <button class="subtab-btn" data-sub="radiasi">Radiasi</button>
+        </div>
+
+        <!-- KONDUKSI -->
+        <div class="lab-card subtab-panel active" id="sub-konduksi">
+          <div class="lab-grid">
+            <div class="lab-controls">
+              <h3>Konduksi — Batang Logam</h3>
+              <label class="ctrl-label">Bahan
+                <select id="kd-bahan" class="ctrl-select">
+                  <option value="390">Tembaga (k = 390 W/m·K)</option>
+                  <option value="205">Aluminium (k = 205 W/m·K)</option>
+                  <option value="80">Besi (k = 80 W/m·K)</option>
+                  <option value="1">Kaca (k = 1 W/m·K)</option>
+                </select>
+              </label>
+              <label class="ctrl-label">Luas penampang (A) <span class="ctrl-val" id="kd-a-val">0,001 m²</span>
+                <input type="range" id="kd-a" min="0.0001" max="0.01" value="0.001" step="0.0001">
+              </label>
+              <label class="ctrl-label">Panjang batang (L) <span class="ctrl-val" id="kd-l-val">0,5 m</span>
+                <input type="range" id="kd-l" min="0.1" max="2" value="0.5" step="0.1">
+              </label>
+              <label class="ctrl-label">Beda suhu (ΔT) <span class="ctrl-val" id="kd-dt-val">60 K</span>
+                <input type="range" id="kd-dt" min="5" max="150" value="60" step="5">
+              </label>
+            </div>
+            <div class="lab-stage">
+              <svg viewBox="0 0 320 140" class="rod-svg">
+                <rect x="10" y="60" width="300" height="24" rx="6" fill="url(#gradRod)" stroke="#201C16" stroke-width="1.5"/>
+                <defs>
+                  <linearGradient id="gradRod" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#E1571F"/>
+                    <stop offset="100%" stop-color="#2B6CB0"/>
+                  </linearGradient>
+                </defs>
+                <g id="kd-particles"></g>
+              </svg>
+              <p class="stage-caption">Titik panas merambat sepanjang batang — makin besar <em>k</em>, makin cepat rambatnya.</p>
+            </div>
+          </div>
+          <div class="lab-readout"><div class="ro-item"><span>Laju kalor Q/t = k·A·ΔT/L</span><strong id="kd-out">—</strong></div></div>
+          <div class="lab-video">
+            <div class="lab-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+            <div class="video-grid">
+              <div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=zpVOoKH2AzI" target="_blank" rel="noopener noreferrer" aria-label="Tonton Eksperimen Konduksi Kalor di YouTube">
+                  <img src="https://img.youtube.com/vi/zpVOoKH2AzI/hqdefault.jpg" alt="Eksperimen Konduksi Kalor" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Eksperimen Konduksi Kalor.</strong> Paku-paku direkatkan dengan lilin di sepanjang sendok logam — lilin meleleh berurutan saat ujung sendok dipanaskan.</p>
+              </div><div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=TomhGeGW0T4" target="_blank" rel="noopener noreferrer" aria-label="Tonton Perbandingan Konduksi Batang Logam vs Kaca di YouTube">
+                  <img src="https://img.youtube.com/vi/TomhGeGW0T4/hqdefault.jpg" alt="Perbandingan Konduksi Batang Logam vs Kaca" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Perbandingan Konduksi Batang Logam vs Kaca.</strong> Membandingkan laju konduksi kalor pada batang logam dan batang kaca menggunakan pin dan lilin.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KONVEKSI -->
+        <div class="lab-card subtab-panel" id="sub-konveksi">
+          <div class="lab-grid">
+            <div class="lab-controls">
+              <h3>Konveksi — Fluida Dipanaskan</h3>
+              <label class="ctrl-label">Fluida
+                <select id="kv-fluida" class="ctrl-select">
+                  <option value="500">Air (h = 500 W/m²·K)</option>
+                  <option value="25">Udara (h = 25 W/m²·K)</option>
+                  <option value="150">Minyak (h = 150 W/m²·K)</option>
+                </select>
+              </label>
+              <label class="ctrl-label">Luas permukaan (A) <span class="ctrl-val" id="kv-a-val">0,05 m²</span>
+                <input type="range" id="kv-a" min="0.01" max="0.2" value="0.05" step="0.01">
+              </label>
+              <label class="ctrl-label">Beda suhu (ΔT) <span class="ctrl-val" id="kv-dt-val">40 K</span>
+                <input type="range" id="kv-dt" min="5" max="100" value="40" step="5">
+              </label>
+            </div>
+            <div class="lab-stage">
+              <svg viewBox="0 0 320 180" class="conv-svg">
+                <path d="M40 30 L40 150 Q40 165 55 165 L 265 165 Q280 165 280 150 L280 30" fill="none" stroke="#201C16" stroke-width="3"/>
+                <rect x="45" y="40" width="230" height="120" fill="#DCE9F7" id="kv-fill"/>
+                <g id="kv-dots"></g>
+                <g transform="translate(160,172)"><path d="M0 12 C -6 3, 6 1, 2 -9 C 10 -4, 10 6, 4 10 C 8 5, 6 0, 2 -2 C 2 5, -3 6, 0 12 Z" fill="#E1571F"/></g>
+              </svg>
+              <p class="stage-caption">Titik-titik mewakili partikel fluida: naik saat panas, turun saat dingin.</p>
+            </div>
+          </div>
+          <div class="lab-readout"><div class="ro-item"><span>Laju kalor Q/t = h·A·ΔT</span><strong id="kv-out">—</strong></div></div>
+          <div class="lab-video">
+            <div class="lab-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+            <div class="video-grid">
+              <div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=MpbFKvn-1DI" target="_blank" rel="noopener noreferrer" aria-label="Tonton Konveksi dengan Pewarna Makanan di YouTube">
+                  <img src="https://img.youtube.com/vi/MpbFKvn-1DI/hqdefault.jpg" alt="Konveksi dengan Pewarna Makanan" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Konveksi dengan Pewarna Makanan.</strong> Pewarna makanan pada air panas dan air dingin memperlihatkan arus konveksi: air panas naik, air dingin turun.</p>
+              </div><div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=ER_yqFrXgqE" target="_blank" rel="noopener noreferrer" aria-label="Tonton Konveksi Udara dengan Asap di YouTube">
+                  <img src="https://img.youtube.com/vi/ER_yqFrXgqE/hqdefault.jpg" alt="Konveksi Udara dengan Asap" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Konveksi Udara dengan Asap.</strong> Asap dupa digunakan untuk melacak arus konveksi udara dalam kotak berkaca dengan lilin di salah satu cerobongnya.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RADIASI -->
+        <div class="lab-card subtab-panel" id="sub-radiasi">
+          <div class="lab-grid">
+            <div class="lab-controls">
+              <h3>Radiasi — Hukum Stefan–Boltzmann</h3>
+              <label class="ctrl-label">Suhu benda (T) <span class="ctrl-val" id="rd-t-val">500 K</span>
+                <input type="range" id="rd-t" min="200" max="1500" value="500" step="10">
+              </label>
+              <label class="ctrl-label">Luas permukaan (A) <span class="ctrl-val" id="rd-a-val">0,02 m²</span>
+                <input type="range" id="rd-a" min="0.001" max="0.1" value="0.02" step="0.001">
+              </label>
+            </div>
+            <div class="lab-stage">
+              <svg viewBox="0 0 320 180" class="rad-svg">
+                <circle cx="70" cy="90" r="38" fill="#E1571F" id="rd-source"/>
+                <g id="rd-waves" stroke="#B7862B" stroke-width="2.5" fill="none"></g>
+                <circle cx="270" cy="90" r="26" fill="#2B6CB0"/>
+              </svg>
+              <p class="stage-caption">Gelombang makin rapat & terang saat suhu (T) makin tinggi — daya radiasi naik dengan pangkat 4.</p>
+            </div>
+          </div>
+          <div class="lab-readout"><div class="ro-item"><span>Daya radiasi P = σ·A·T⁴</span><strong id="rd-out">—</strong></div></div>
+          <div class="lab-video">
+            <div class="lab-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+            <div class="video-grid">
+              <div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=AZWgDUy4dC4" target="_blank" rel="noopener noreferrer" aria-label="Tonton Penyerapan Radiasi Termal di YouTube">
+                  <img src="https://img.youtube.com/vi/AZWgDUy4dC4/hqdefault.jpg" alt="Penyerapan Radiasi Termal" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Penyerapan Radiasi Termal.</strong> Dua permukaan berbeda warna disinari sumber panas yang sama — permukaan gelap menyerap radiasi lebih banyak.</p>
+              </div><div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=ClRrU6JuBOc" target="_blank" rel="noopener noreferrer" aria-label="Tonton Kubus Leslie — Emisi Radiasi di YouTube">
+                  <img src="https://img.youtube.com/vi/ClRrU6JuBOc/hqdefault.jpg" alt="Kubus Leslie — Emisi Radiasi" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Kubus Leslie — Emisi Radiasi.</strong> Kubus Leslie dengan empat sisi berbeda permukaan menunjukkan permukaan mana yang memancarkan radiasi termal paling banyak.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= TAB 3: ASAS BLACK ======================= -->
+      <div class="tab-panel" id="panel-asas-black">
+        <div class="lab-card">
+          <div class="lab-grid two-col">
+            <div class="lab-controls">
+              <h3><span style="color:var(--hot)">Zat A</span> — bersuhu tinggi</h3>
+              <label class="ctrl-label">Jenis zat
+                <select id="ab-zatA" class="ctrl-select">
+                  <option value="4200">Air (c = 4.200)</option>
+                  <option value="900">Aluminium (c = 900)</option>
+                  <option value="450">Besi (c = 450)</option>
+                </select>
+              </label>
+              <label class="ctrl-label">Massa <span class="ctrl-val" id="ab-mA-val">0,2 kg</span>
+                <input type="range" id="ab-mA" min="0.05" max="3" value="0.2" step="0.05">
+              </label>
+              <label class="ctrl-label">Suhu awal <span class="ctrl-val" id="ab-tA-val">80 °C</span>
+                <input type="range" id="ab-tA" min="30" max="100" value="80" step="1">
+              </label>
+            </div>
+            <div class="lab-controls">
+              <h3><span style="color:var(--cold)">Zat B</span> — bersuhu rendah</h3>
+              <label class="ctrl-label">Jenis zat
+                <select id="ab-zatB" class="ctrl-select">
+                  <option value="4200">Air (c = 4.200)</option>
+                  <option value="900">Aluminium (c = 900)</option>
+                  <option value="450">Besi (c = 450)</option>
+                </select>
+              </label>
+              <label class="ctrl-label">Massa <span class="ctrl-val" id="ab-mB-val">0,1 kg</span>
+                <input type="range" id="ab-mB" min="0.05" max="3" value="0.1" step="0.05">
+              </label>
+              <label class="ctrl-label">Suhu awal <span class="ctrl-val" id="ab-tB-val">20 °C</span>
+                <input type="range" id="ab-tB" min="0" max="30" value="20" step="1">
+              </label>
+            </div>
+          </div>
+
+          <div class="lab-stage" style="margin-top:10px;">
+            <div class="ab-beakers">
+              <div class="thermo mini"><div class="thermo-fill" id="ab-thermo-A"></div><div class="thermo-bulb"></div></div>
+              <div class="ab-arrow"><i class="fa-solid fa-arrow-right-arrow-left"></i><span>kesetimbangan</span></div>
+              <div class="thermo mini"><div class="thermo-fill" id="ab-thermo-B"></div><div class="thermo-bulb"></div></div>
+            </div>
+          </div>
+
+          <div class="lab-readout">
+            <div class="ro-item"><span>Suhu akhir campuran (T akhir)</span><strong id="ab-out-t">—</strong></div>
+          </div>
+          <div class="lab-steps" id="ab-steps"></div>
+
+          <div class="lab-video">
+            <div class="lab-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+            <div class="video-grid">
+              <div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=MupX8Dbz-VE" target="_blank" rel="noopener noreferrer" aria-label="Tonton Mencampur Air Panas dan Dingin di YouTube">
+                  <img src="https://img.youtube.com/vi/MupX8Dbz-VE/hqdefault.jpg" alt="Mencampur Air Panas dan Dingin" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Mencampur Air Panas dan Dingin.</strong> Air panas dan air dingin dicampur dalam satu wadah hingga mencapai kesetimbangan termal — pembuktian langsung Asas Black.</p>
+              </div><div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=loKCAGNi1aI" target="_blank" rel="noopener noreferrer" aria-label="Tonton Kalorimetri dengan Berbagai Logam di YouTube">
+                  <img src="https://img.youtube.com/vi/loKCAGNi1aI/hqdefault.jpg" alt="Kalorimetri dengan Berbagai Logam" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Kalorimetri dengan Berbagai Logam.</strong> Sampel logam berbeda (tembaga, seng, timah) dicelupkan ke air untuk mengukur kalor jenisnya lewat Asas Black.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================= TAB 4: PEMUAIAN ======================= -->
+      <div class="tab-panel" id="panel-pemuaian">
+        <div class="lab-card">
+          <div class="lab-grid">
+            <div class="lab-controls">
+              <h3>Pemuaian Benda Padat</h3>
+              <label class="ctrl-label">Objek
+                <select id="pm-objek" class="ctrl-select">
+                  <option value="0.000012">Rel besi (α = 12×10⁻⁶ /°C)</option>
+                  <option value="0.000024">Aluminium (α = 24×10⁻⁶ /°C)</option>
+                  <option value="0.000009">Kaca (α = 9×10⁻⁶ /°C)</option>
+                  <option value="0.000017">Tembaga (α = 17×10⁻⁶ /°C)</option>
+                </select>
+              </label>
+              <label class="ctrl-label">Panjang awal (L₀) <span class="ctrl-val" id="pm-l0-val">4,0 m</span>
+                <input type="range" id="pm-l0" min="0.5" max="20" value="4" step="0.5">
+              </label>
+              <label class="ctrl-label">Kenaikan suhu (ΔT) <span class="ctrl-val" id="pm-dt-val">40 °C</span>
+                <input type="range" id="pm-dt" min="0" max="150" value="40" step="5">
+              </label>
+              <p class="stage-note"><i class="fa-solid fa-circle-info"></i> Pertambahan panjang aslinya berskala milimeter — batang divisualisasikan dengan faktor perbesaran agar terlihat jelas.</p>
+            </div>
+            <div class="lab-stage">
+              <svg viewBox="0 0 320 120" class="expand-svg">
+                <line x1="20" y1="80" x2="300" y2="80" stroke="#DCD1BC" stroke-width="2" stroke-dasharray="4 4"/>
+                <rect id="pm-bar" x="20" y="60" width="200" height="24" rx="5" fill="#B7862B" stroke="#201C16" stroke-width="1.5"/>
+              </svg>
+              <p class="stage-caption">Panjang batang: <strong id="pm-len-label">4,000 m</strong></p>
+            </div>
+          </div>
+          <div class="lab-readout">
+            <div class="ro-item"><span>ΔL = L₀·α·ΔT</span><strong id="pm-out-dl">—</strong></div>
+            <div class="ro-item"><span>Panjang akhir (Lt)</span><strong id="pm-out-lt">—</strong></div>
+            <div class="ro-item"><span>ΔA (β = 2α, A₀=L₀²)</span><strong id="pm-out-da">—</strong></div>
+            <div class="ro-item"><span>ΔV (γ = 3α, V₀=L₀³)</span><strong id="pm-out-dv">—</strong></div>
+          </div>
+
+          <div class="lab-video">
+            <div class="lab-video-label"><i class="fa-solid fa-video"></i> Video Eksperimen Nyata</div>
+            <div class="video-grid">
+              <div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=BmAwFTtisZY" target="_blank" rel="noopener noreferrer" aria-label="Tonton Bola dan Cincin Logam di YouTube">
+                  <img src="https://img.youtube.com/vi/BmAwFTtisZY/hqdefault.jpg" alt="Bola dan Cincin Logam" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Bola dan Cincin Logam.</strong> Percobaan klasik: bola logam yang semula pas melewati cincin menjadi tersangkut setelah dipanaskan karena memuai.</p>
+              </div><div>
+                <a class="video-thumb-link" href="https://www.youtube.com/watch?v=82FPQ6z8vcE" target="_blank" rel="noopener noreferrer" aria-label="Tonton Strip Bimetal Melengkung di YouTube">
+                  <img src="https://img.youtube.com/vi/82FPQ6z8vcE/hqdefault.jpg" alt="Strip Bimetal Melengkung" loading="lazy">
+                  <span class="play-badge"><i class="fa-solid fa-play"></i></span>
+                  <span class="watch-label"><i class="fa-brands fa-youtube"></i> YouTube</span>
+                </a>
+                <p class="lab-video-caption"><strong>Strip Bimetal Melengkung.</strong> Dua logam berbeda direkatkan menjadi satu strip — saat dipanaskan, strip melengkung karena kedua logam memuai dengan laju berbeda.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span><i class="fa-solid fa-temperature-three-quarters"></i> Virtual Lab — Suhu · Kalor · Pemuaian</span>
+    <span>Pengganti simulasi PhET pada LKPD · Catat hasil ke lembar kerja</span>
+  </div>
+</footer>
+
+<script src="lab.js"></script>
+</body>
+</html>
