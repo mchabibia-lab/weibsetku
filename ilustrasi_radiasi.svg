@@ -1,0 +1,44 @@
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="700" height="300" fill="#F1EADC"/>
+
+  <!-- vacuum boundary hint -->
+  <line x1="350" y1="30" x2="350" y2="270" stroke="#B7862B" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <text x="350" y="22" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#B7862B">ruang hampa — tanpa medium</text>
+
+  <!-- sun -->
+  <circle cx="150" cy="150" r="55" fill="#E1571F"/>
+  <g stroke="#E1571F" stroke-width="5" stroke-linecap="round">
+    <line x1="150" y1="70" x2="150" y2="50"/>
+    <line x1="150" y1="230" x2="150" y2="250"/>
+    <line x1="70" y1="150" x2="50" y2="150"/>
+    <line x1="230" y1="150" x2="250" y2="150"/>
+    <line x1="97" y1="97" x2="82" y2="82"/>
+    <line x1="203" y1="97" x2="218" y2="82"/>
+    <line x1="97" y1="203" x2="82" y2="218"/>
+    <line x1="203" y1="203" x2="218" y2="218"/>
+  </g>
+
+  <!-- radiation waves crossing the vacuum gap -->
+  <g fill="none" stroke="#B7862B" stroke-width="2.5">
+    <path d="M215 110 Q 280 90 345 110" />
+    <path d="M215 150 Q 280 130 345 150" />
+    <path d="M215 190 Q 280 170 345 190" />
+  </g>
+  <g fill="none" stroke="#B7862B" stroke-width="2.5" marker-end="url(#arrowC)">
+    <path d="M355 110 Q 420 90 485 110" />
+    <path d="M355 150 Q 420 130 485 150" />
+    <path d="M355 190 Q 420 170 485 190" />
+  </g>
+  <defs>
+    <marker id="arrowC" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#B7862B"/>
+    </marker>
+  </defs>
+
+  <!-- earth / object receiving heat -->
+  <circle cx="560" cy="150" r="45" fill="#2B6CB0"/>
+  <path d="M525 130 Q 555 115 590 135 Q 575 165 540 160 Q 520 150 525 130 Z" fill="#2F855A"/>
+
+  <text x="150" y="235" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#201C16">sumber panas</text>
+  <text x="560" y="215" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#201C16">benda penerima</text>
+</svg>

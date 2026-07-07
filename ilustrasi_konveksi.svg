@@ -1,0 +1,40 @@
+<svg viewBox="0 0 700 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fluidGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#E1571F" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2B6CB0" stop-opacity="0.45"/>
+    </linearGradient>
+    <marker id="arrowB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#201C16"/>
+    </marker>
+  </defs>
+  <rect width="700" height="320" fill="#F1EADC"/>
+
+  <!-- pot -->
+  <path d="M180 90 L180 250 Q180 270 200 270 L 500 270 Q 520 270 520 250 L 520 90" fill="none" stroke="#201C16" stroke-width="4"/>
+  <rect x="170" y="80" width="360" height="14" rx="4" fill="#201C16"/>
+
+  <!-- fluid -->
+  <path d="M188 100 L188 248 Q188 262 202 262 L 498 262 Q 512 262 512 248 L 512 100 Z" fill="url(#fluidGrad)"/>
+
+  <!-- flame under pot -->
+  <g transform="translate(330,290)">
+    <path d="M0 20 C -8 5, 10 2, 3 -14 C 16 -6, 16 10, 6 16 C 12 8, 10 0, 3 -3 C 3 8, -5 10, 0 20 Z" fill="#E1571F"/>
+  </g>
+
+  <!-- convection loops (left rising, right sinking) -->
+  <g stroke="#201C16" stroke-width="2.5" fill="none">
+    <path d="M260 250 C 250 190, 250 150, 270 110" marker-end="url(#arrowB)"/>
+    <path d="M270 110 C 300 95, 330 95, 350 110"/>
+    <path d="M350 110 C 370 150, 370 190, 360 250" marker-end="url(#arrowB)"/>
+    <path d="M360 250 C 330 262, 300 262, 270 250"/>
+
+    <path d="M400 250 C 390 190, 390 150, 410 110" marker-end="url(#arrowB)" opacity="0.55"/>
+    <path d="M410 110 C 430 100, 450 100, 460 112"/>
+    <path d="M460 112 C 475 150, 475 190, 468 250" marker-end="url(#arrowB)" opacity="0.55"/>
+  </g>
+
+  <text x="350" y="30" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16" fill="#201C16">Konveksi: fluida panas naik, fluida dingin turun</text>
+  <text x="200" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#201C16">naik ↑</text>
+  <text x="490" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#201C16">turun ↓</text>
+</svg>

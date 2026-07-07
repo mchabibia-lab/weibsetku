@@ -1,0 +1,39 @@
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrowD" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#201C16"/>
+    </marker>
+  </defs>
+  <rect width="700" height="300" fill="#F1EADC"/>
+
+  <!-- hot beaker -->
+  <path d="M110 70 L110 220 Q110 240 130 240 L 210 240 Q230 240 230 220 L230 70" fill="none" stroke="#201C16" stroke-width="3"/>
+  <rect x="115" y="130" width="110" height="105" fill="#E1571F" opacity="0.55"/>
+  <text x="170" y="60" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#E1571F">Zat A (panas)</text>
+  <text x="170" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#201C16">T1 tinggi</text>
+
+  <!-- cold beaker -->
+  <path d="M470 70 L470 220 Q470 240 490 240 L 570 240 Q590 240 590 220 L590 70" fill="none" stroke="#201C16" stroke-width="3"/>
+  <rect x="475" y="165" width="110" height="70" fill="#2B6CB0" opacity="0.5"/>
+  <text x="530" y="60" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#2B6CB0">Zat B (dingin)</text>
+  <text x="530" y="270" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#201C16">T2 rendah</text>
+
+  <!-- arrow Q lepas -> Q terima -->
+  <path d="M240 150 L 460 150" stroke="#201C16" stroke-width="2.5" marker-end="url(#arrowD)"/>
+  <text x="350" y="135" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#201C16">Q lepas = Q terima</text>
+
+  <!-- equilibrium result beaker -->
+  <path d="M290 60 L290 60" opacity="0"/>
+  <text x="350" y="200" text-anchor="middle" font-family="Source Serif 4, serif" font-size="13" fill="#B7862B">kesetimbangan tercapai pada T akhir</text>
+
+  <g transform="translate(350,235)">
+    <rect x="-60" y="0" width="120" height="16" rx="8" fill="none" stroke="#B7862B" stroke-width="2"/>
+    <rect x="-58" y="2" width="60" height="12" rx="6" fill="url(#gradAB)"/>
+  </g>
+  <defs>
+    <linearGradient id="gradAB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E1571F"/>
+      <stop offset="100%" stop-color="#B7862B"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,52 @@
+<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rodGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E1571F"/>
+      <stop offset="45%" stop-color="#B7862B"/>
+      <stop offset="100%" stop-color="#2B6CB0"/>
+    </linearGradient>
+  </defs>
+  <rect width="700" height="300" fill="#F1EADC"/>
+
+  <!-- flame -->
+  <g transform="translate(70,205)">
+    <path d="M0 40 C -10 10, 15 5, 5 -25 C 25 -10, 25 20, 10 30 C 20 15, 15 0, 5 -5 C 5 15, -8 20, 0 40 Z" fill="#E1571F"/>
+    <path d="M0 30 C -4 15, 8 10, 3 -8 C 12 0, 12 15, 3 20 Z" fill="#F6C453"/>
+  </g>
+  <rect x="40" y="248" width="90" height="10" rx="3" fill="#201C16"/>
+
+  <!-- rod -->
+  <rect x="120" y="140" width="460" height="40" rx="8" fill="url(#rodGrad)" stroke="#201C16" stroke-width="2"/>
+
+  <!-- stand for cool end -->
+  <rect x="560" y="180" width="16" height="60" fill="#201C16"/>
+  <rect x="120" y="180" width="16" height="60" fill="#201C16" opacity="0"/>
+
+  <!-- heat flow arrows -->
+  <g fill="#201C16" font-family="IBM Plex Mono, monospace" font-size="13">
+    <path d="M180 120 L 260 120" stroke="#201C16" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M300 120 L 380 120" stroke="#201C16" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M420 120 L 500 120" stroke="#201C16" stroke-width="2" marker-end="url(#arrow)"/>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#201C16"/>
+    </marker>
+  </defs>
+
+  <!-- vibrating particles -->
+  <g fill="#FAF6EE" stroke="#201C16" stroke-width="1.5">
+    <circle cx="150" cy="160" r="7"/>
+    <circle cx="210" cy="160" r="6.5"/>
+    <circle cx="270" cy="160" r="6"/>
+    <circle cx="330" cy="160" r="5.5"/>
+    <circle cx="390" cy="160" r="5"/>
+    <circle cx="450" cy="160" r="4.5"/>
+    <circle cx="510" cy="160" r="4"/>
+    <circle cx="560" cy="160" r="3.5"/>
+  </g>
+
+  <text x="75" y="290" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#201C16">sumber panas</text>
+  <text x="350" y="205" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#201C16">kalor merambat melalui getaran partikel (tanpa partikel berpindah)</text>
+  <text x="568" y="290" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#201C16">ujung dingin</text>
+</svg>
