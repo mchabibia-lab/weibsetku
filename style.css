@@ -481,3 +481,52 @@ footer i{ color:var(--hot); }
 @media (prefers-reduced-motion: reduce){
   *{ transition:none !important; scroll-behavior:auto !important; }
 }
+
+/* ---------- scroll progress (thermal signature, echoes .thermal-rule) ---------- */
+.scroll-progress{
+  position:fixed; top:0; left:0; right:0; height:3px; z-index:60;
+  background:rgba(220,209,188,0.35);
+}
+.scroll-progress-fill{
+  height:100%; width:0%;
+  background:linear-gradient(90deg, var(--cold), var(--gold), var(--hot));
+  transition:width .08s linear;
+}
+
+/* ---------- scroll-reveal ---------- */
+.reveal{
+  opacity:0; transform:translateY(22px);
+  transition:opacity .6s ease, transform .6s ease;
+}
+.reveal.in-view{ opacity:1; transform:translateY(0); }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity:1; transform:none; }
+}
+
+/* ---------- back to top ---------- */
+#backToTop{
+  position:fixed; bottom:26px; right:26px; z-index:55;
+  width:46px; height:46px; border-radius:50%;
+  background:linear-gradient(135deg, var(--hot), var(--gold));
+  color:#fff; border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; font-size:1.05rem;
+  box-shadow:0 6px 18px rgba(225,87,31,0.35);
+  opacity:0; transform:translateY(12px) scale(0.9); pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease, box-shadow .2s ease;
+}
+#backToTop.show{ opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+#backToTop:hover{ box-shadow:0 10px 24px rgba(225,87,31,0.45); transform:translateY(-3px) scale(1.05); }
+
+/* ---------- broken-image fallback (for hotlinked external photos) ---------- */
+img.img-fallback{
+  display:flex !important; align-items:center; justify-content:center;
+  flex-direction:column; gap:6px;
+  min-height:160px; background:var(--paper-dim);
+  color:var(--ink-soft); font-family:var(--mono); font-size:0.72rem;
+  text-align:center; padding:16px;
+  border:1px dashed var(--line);
+}
+
+/* subtle hover lift for real-photo grid, matches materi-block/formula-card language */
+.photo-row img, .illust-real img{ transition:transform .35s ease, filter .35s ease; }
+.photo-row a:hover img, .illust-real:hover img{ transform:scale(1.03); }
